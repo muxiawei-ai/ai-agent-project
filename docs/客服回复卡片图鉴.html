@@ -8,6 +8,7 @@
   :root { color-scheme: light; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  /* ═══ 报告页：atlas 图鉴风（仓库既有规范，不动） ═══ */
   .atlas {
     --page: #f3efe2; --paper: #fbf8ef; --panel: #e9eef0;
     --ink: #24272e; --ink-2: #565a63; --muted: #8b8574; --hairline: #d9d2bf;
@@ -25,7 +26,7 @@
   header h1 { font-size: 30px; font-weight: 700; letter-spacing: 0.02em; }
   header .rule { border: none; border-top: 1.5px solid var(--ink); margin: 14px 0 10px; }
   header .sub { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
-  header .lede { font-size: 14px; line-height: 1.85; color: var(--ink-2); margin-top: 12px; max-width: 86ch; }
+  header .lede { font-size: 14px; line-height: 1.85; color: var(--ink-2); margin-top: 12px; max-width: 88ch; }
   header .lede b { color: var(--ink); font-weight: 700; }
 
   .sect { margin-top: 30px; }
@@ -35,8 +36,8 @@
   .figcap { font-family: var(--serif); font-style: italic; font-size: 12.5px; color: var(--ink-2); margin-top: 12px; line-height: 1.65; }
   .figcap b { font-style: normal; }
   .note { border: 1px solid var(--hairline); background: #fdfcf7; padding: 10px 12px; font-style: italic; font-size: 12.5px; line-height: 1.7; }
+  .note b { font-style: normal; }
 
-  /* ---- 组件选择器 ---- */
   .picker { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 4px; }
   .flabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--muted); margin-right: 4px; }
   .picker button {
@@ -50,160 +51,247 @@
   .picker button .bt { color: var(--accent); margin-right: 5px; }
   .picker .div { width: 1px; height: 18px; background: var(--hairline); margin: 0 4px; }
 
-  /* ---- 场景抬头 ---- */
   .scene { margin: 16px 0 14px; padding-bottom: 12px; border-bottom: 1px dotted var(--hairline); }
   .scene .sid { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--muted); }
   .scene h3 { font-size: 17px; font-weight: 650; margin-top: 5px; }
+  .scene h3 span { font-weight: 400; color: var(--ink-2); font-size: 14px; }
   .scene .ask { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; margin-top: 6px; }
-  .scene .ask b { font-style: normal; color: var(--ink); }
+  .scene .ask b { color: var(--ink); }
   .scene .meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .scene .can { margin-top: 9px; font-size: 13px; line-height: 1.7; }
+  .scene .can em { font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted); margin-right: 8px; }
+  .scene .can b { color: var(--ink); }
+  .scene .can .tier { font-family: var(--mono); font-size: 10px; color: var(--accent); border: 1px solid var(--hairline); padding: 1px 6px; border-radius: 2px; margin-left: 7px; }
 
-  /* ---- 双机对照 ---- */
-  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   @media (max-width: 900px) { .phones { grid-template-columns: 1fr; } }
-  .col > .ct { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-2); padding-bottom: 7px; border-bottom: 1.5px solid var(--ink); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; }
+  .col > .ct { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-2); padding-bottom: 7px; border-bottom: 1.5px solid var(--ink); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .col.b > .ct { border-bottom-color: var(--blue); }
-  .col > .ct .tag { letter-spacing: 0.08em; color: var(--muted); }
+  .col > .ct .tag { letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
 
-  .phone { border: 1.5px solid var(--ink); border-radius: 10px; background: #fffef9; padding: 5px; max-width: 348px; margin: 0 auto; }
-  .phone .bar { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8.5px; color: var(--muted); padding: 3px 9px 5px; letter-spacing: 0.06em; }
-  .phone .scr { border-top: 1px solid var(--hairline); padding: 13px 11px 15px; min-height: 442px; display: flex; flex-direction: column; gap: 10px; }
-
-  .bub { max-width: 90%; border: 1px solid var(--hairline); border-radius: 3px; padding: 9px 11px; font-size: 12.5px; line-height: 1.75; background: var(--paper); }
-  .bub.me { align-self: flex-end; background: rgba(56,105,159,0.10); border-color: rgba(56,105,159,0.35); }
-  .bub .wh { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; color: var(--muted); display: block; margin-bottom: 5px; }
-  .flag { border: 1px solid var(--accent); border-left-width: 3px; background: #fdf6f3; padding: 8px 10px; font-size: 11.5px; font-style: italic; line-height: 1.7; color: var(--ink-2); }
-  .flag b { font-style: normal; color: var(--accent); }
-  .spacer { flex: 1; }
-
-  /* ---- 卡片本体 ---- */
-  .card { border: 1px solid var(--hairline); border-top: 2.5px solid var(--blue); background: #fff; border-radius: 3px; padding: 0; max-width: 92%; overflow: hidden; }
-  .card.k-ai { border-top-color: var(--ai); }
-  .card.k-warn { border-top-color: var(--accent); }
-  .card .ch { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 12px 8px; border-bottom: 1px solid var(--hairline); }
-  .card .ch .cn { font-size: 13px; font-weight: 700; }
-  .card .ch .cid { font-family: var(--mono); font-size: 8.5px; color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; }
-  .card .cb { padding: 11px 12px 12px; font-size: 12.5px; line-height: 1.7; }
-  .card .cb > * + * { margin-top: 9px; }
-  .card .cq { font-size: 13px; font-weight: 650; line-height: 1.6; }
-  .card .cs { font-family: var(--mono); font-size: 9.5px; color: var(--muted); letter-spacing: 0.06em; }
-  .card .quo { border-left: 2px solid var(--hairline); padding-left: 9px; font-size: 12.5px; line-height: 1.75; }
-  .card .acts { border-top: 1px dotted var(--hairline); padding: 9px 12px 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .card .acts.stack { flex-direction: column; align-items: stretch; }
-  .card button.a {
-    appearance: none; cursor: pointer; background: var(--paper); border: 1px solid var(--hairline);
-    border-radius: 2px; font-family: var(--mono); font-size: 11px; color: var(--ink); padding: 7px 11px; text-align: left;
+  /* ═══ 手机内：BMW 产品设计语言（仅在 .dev 作用域内使用品牌色） ═══ */
+  .dev {
+    --b-blue: #1c69d4;        /* 交互主色 */
+    --b-blue-d: #0653b6;      /* 按压态 */
+    --b-blue-w: #eef4fd;      /* 主色淡底 */
+    --m-lt: #68b0e1; --m-dk: #0c2074; --m-rd: #e7222e;   /* M 三色 */
+    --b-ink: #1c1c1e; --b-ink2: #6e6e73; --b-ink3: #a1a1a6;
+    --b-line: #e4e4e7; --b-bg: #f2f2f4; --b-sf: #ffffff;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--sans); color: var(--b-ink);
+    max-width: 362px; margin: 0 auto;
+    border: 1.5px solid var(--ink); border-radius: 12px; background: var(--b-sf);
+    overflow: hidden; -webkit-font-smoothing: antialiased;
   }
-  .card button.a:hover { border-color: var(--ink-2); }
-  .card button.a:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
-  .card button.a.pri { border: 1.5px solid var(--ink); font-weight: 700; background: #fff; }
-  .card button.a.ghost { border-style: dotted; color: var(--ink-2); }
-  .card .hint { font-family: var(--mono); font-size: 9.5px; color: var(--muted); line-height: 1.6; }
+  /* 状态栏 */
+  .dsb { display: flex; justify-content: space-between; align-items: center; padding: 7px 14px 4px; font-size: 10.5px; font-weight: 600; color: var(--b-ink); letter-spacing: 0.02em; }
+  .dsb .r { font-size: 9px; color: var(--b-ink2); letter-spacing: 0.14em; }
+  /* App 顶栏：文字标 + M 三色条 */
+  .dab { display: flex; align-items: baseline; gap: 9px; padding: 6px 14px 9px; }
+  .dab .wm { font-size: 14px; font-weight: 800; letter-spacing: 0.16em; }
+  .dab .wm2 { font-size: 11.5px; font-weight: 500; color: var(--b-ink2); letter-spacing: 0.04em; }
+  .dab .rt { margin-left: auto; font-size: 11px; color: var(--b-ink2); }
+  .dab .rt i { font-style: normal; color: #14a44a; font-size: 8px; margin-right: 4px; vertical-align: 1px; }
+  /* M 三色条：品牌签名，只占左侧一小段，其余为细线 */
+  .mstripe { display: flex; height: 3px; background: #ececef; }
+  .mstripe i { width: 22px; flex: none; }
+  .mstripe i:nth-child(1) { background: var(--m-lt); }
+  .mstripe i:nth-child(2) { background: var(--m-dk); }
+  .mstripe i:nth-child(3) { background: var(--m-rd); }
+  /* 会话区 */
+  .dscr { background: var(--b-bg); padding: 13px 12px 14px; min-height: 430px; display: flex; flex-direction: column; gap: 9px; }
+  .grow { flex: 1; }
+  .msg { max-width: 84%; border-radius: 4px 12px 12px 12px; background: var(--b-sf); padding: 9px 12px; font-size: 13px; line-height: 1.62; letter-spacing: 0.005em; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .msg.me { align-self: flex-end; border-radius: 12px 4px 12px 12px; background: var(--b-blue); color: #fff; }
+  .msg .wh { display: block; font-size: 9.5px; letter-spacing: 0.1em; color: var(--b-ink3); margin-bottom: 4px; text-transform: uppercase; }
+  .msg.me .wh { color: rgba(255,255,255,0.72); }
+  .msg.sys { align-self: center; max-width: 92%; background: none; box-shadow: none; text-align: center; font-size: 10.5px; color: var(--b-ink3); padding: 2px 0; }
+  /* 卡片 */
+  .k { background: var(--b-sf); border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); max-width: 96%; }
+  .k .top { height: 3px; background: var(--b-blue); }
+  .k.warn .top { background: var(--m-rd); }
+  .k.done-t .top { background: #14a44a; }
+  .k .top.m { display: flex; height: 3px; background: var(--b-blue); }
+  .k .top.m i { width: 18px; flex: none; }
+  .k .top.m i:nth-child(1) { background: var(--m-lt); }
+  .k .top.m i:nth-child(2) { background: var(--m-dk); }
+  .k .top.m i:nth-child(3) { background: var(--m-rd); }
+  .kh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 11px 14px 9px; }
+  .kh .kt { font-size: 14.5px; font-weight: 700; letter-spacing: 0.01em; }
+  .kh .kid { font-size: 8.5px; color: var(--b-ink3); letter-spacing: 0.07em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kb { padding: 0 14px 12px; font-size: 12.5px; line-height: 1.62; color: var(--b-ink); }
+  .kb > * + * { margin-top: 10px; }
+  .kb .lbl { font-size: 9.5px; letter-spacing: 0.13em; color: var(--b-ink3); text-transform: uppercase; }
+  .kb .quo { color: var(--b-ink); border-left: 2px solid var(--b-line); padding-left: 10px; font-size: 12.5px; line-height: 1.68; }
+  .kb .qid { font-size: 9.5px; color: var(--b-ink3); letter-spacing: 0.05em; }
+  .kb .q { font-size: 14px; font-weight: 650; line-height: 1.5; }
+  .dev .hint { font-size: 10.5px; color: var(--b-ink2); line-height: 1.55; }
+  .kb .big { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+
+  /* 可做区：每张卡必须有，且最多一个主动作 */
+  .kdo { border-top: 1px solid var(--b-line); background: #fafafb; padding: 11px 14px 13px; }
+  .kdoh { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 0.13em; color: var(--b-ink2); text-transform: uppercase; margin-bottom: 9px; }
+  .kdoh b { background: var(--b-ink); color: #fff; border-radius: 9px; padding: 1px 7px; font-size: 9.5px; letter-spacing: 0.04em; }
+  .bp, .bs, .bt3 { appearance: none; cursor: pointer; font-family: var(--sans); display: block; width: 100%; text-align: left; }
+  .bp {
+    background: var(--b-blue); color: #fff; border: none; border-radius: 3px;
+    padding: 11px 14px; font-size: 14px; font-weight: 650; letter-spacing: 0.01em;
+    position: relative;
+  }
+  .bp:hover { background: var(--b-blue-d); }
+  .bp:active { transform: translateY(1px); }
+  .bp span { display: block; font-size: 10.5px; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 3px; line-height: 1.45; letter-spacing: 0; }
+  .bp em { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 15px; }
+  .bp.pad { padding-right: 38px; }
+  .bs {
+    background: var(--b-sf); color: var(--b-blue); border: 1px solid #c9d9f2; border-radius: 3px;
+    padding: 9px 13px; font-size: 12.5px; font-weight: 600; margin-top: 7px;
+  }
+  .bs:hover { border-color: var(--b-blue); background: var(--b-blue-w); }
+  .bs.n { color: var(--b-ink2); border-color: var(--b-line); font-weight: 500; }
+  .bs.n:hover { border-color: var(--b-ink3); background: #f7f7f8; }
+  .bt3 { background: none; border: none; color: var(--b-ink2); font-size: 11.5px; padding: 8px 2px 2px; text-decoration: underline; text-underline-offset: 2px; }
+  .bp:focus-visible, .bs:focus-visible, .bt3:focus-visible, .chip:focus-visible, .cl input:focus-visible { outline: 2px solid var(--m-dk); outline-offset: 2px; }
+  .kdo .row2 { display: flex; gap: 7px; }
+  .kdo .row2 .bs { margin-top: 7px; }
+
+  /* 完成态 · A1 一键发出后的原地反馈 */
+  .kdone { border-top: 1px solid var(--b-line); background: #f2faf5; padding: 12px 14px 13px; }
+  .kdone .h { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+  .kdone .h i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #14a44a; color: #fff; font-size: 11px; text-align: center; line-height: 18px; flex: none; }
+  .kdone .d { font-size: 11.5px; color: var(--b-ink2); line-height: 1.6; margin-top: 6px; }
+  .kdone .d b { color: var(--b-ink); font-variant-numeric: tabular-nums; }
+
+  /* A0 态 · 明确告知不用做 */
+  .kwait { border-top: 1px solid var(--b-line); background: var(--b-blue-w); padding: 12px 14px 13px; }
+  .kwait .h { font-size: 14px; font-weight: 700; }
+  .kwait .d { font-size: 11.5px; color: var(--b-ink2); line-height: 1.65; margin-top: 5px; }
+  .kwait .d b { color: var(--b-ink); }
 
   /* 进度轨 */
-  .rail { display: flex; align-items: center; margin: 4px 0 2px; }
-  .rail .d { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--hairline); background: #fff; flex: none; }
-  .rail .d.done { background: var(--blue); border-color: var(--blue); }
-  .rail .d.now { border-color: var(--accent); border-width: 2px; width: 13px; height: 13px; }
-  .rail .l { height: 1.5px; background: var(--hairline); flex: 1; }
-  .rail .l.done { background: var(--blue); }
-  .stg { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 7px 0 0; }
-  .stg .sl { font-size: 12.5px; }
-  .stg .sl .n { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-right: 5px; }
-  .stg .sv { font-family: var(--mono); font-size: 10px; color: var(--ink-2); white-space: nowrap; }
-  .stg.hot .sl { color: var(--accent); font-weight: 700; }
+  .rail { display: flex; align-items: center; }
+  .rail .d { width: 8px; height: 8px; border-radius: 50%; background: #d5d5da; flex: none; }
+  .rail .d.ok { background: var(--b-blue); }
+  .rail .d.now { width: 13px; height: 13px; background: #fff; border: 3px solid var(--m-rd); }
+  .rail .l { height: 2px; background: #d5d5da; flex: 1; }
+  .rail .l.ok { background: var(--b-blue); }
+  .srow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .srow .n { font-size: 10px; color: var(--b-ink3); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .srow .v { font-size: 11px; color: var(--b-ink2); white-space: nowrap; }
+  .srow.hot { color: var(--m-rd); font-weight: 700; }
+  .srow.hot .v { color: var(--m-rd); }
+  .blk { background: #fef2f2; border-radius: 3px; padding: 8px 10px; font-size: 11.5px; line-height: 1.55; color: var(--b-ink); }
+  .blk b { color: var(--m-rd); }
+  .blk s { display: block; text-decoration: none; font-size: 9.5px; color: var(--b-ink3); letter-spacing: 0.05em; margin-top: 2px; }
 
-  /* 芯片 */
-  .chips { display: flex; flex-direction: column; gap: 6px; }
-  .chips button { text-align: left; }
-
-  /* 步骤器 */
-  .steps { display: flex; gap: 5px; align-items: center; font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
-  .steps i { font-style: normal; width: 16px; height: 16px; line-height: 15px; text-align: center; border: 1px solid var(--hairline); border-radius: 50%; }
-  .steps i.on { border-color: var(--ink); color: var(--ink); font-weight: 700; }
-  .steps i.ok { background: var(--blue); border-color: var(--blue); color: #fff; }
-
-  /* 计时条 */
-  .meter + .meter { margin-top: 11px; }
-  .meter .mt { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
-  .meter .mv { font-family: var(--mono); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .meter .bar2 { height: 6px; border: 1px solid var(--hairline); background: #fff; margin-top: 5px; }
-  .meter .bar2 span { display: block; height: 100%; background: var(--blue); }
-  .meter.hot .mv { color: var(--accent); }
-  .meter.hot .bar2 span { background: var(--accent); }
-
-  /* 时间轴 */
-  .tl { display: flex; flex-direction: column; gap: 0; }
-  .tl .r { display: flex; gap: 9px; align-items: flex-start; }
-  .tl .r .mk { width: 9px; display: flex; flex-direction: column; align-items: center; flex: none; padding-top: 4px; }
-  .tl .r .mk .p { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--hairline); background: #fff; flex: none; }
-  .tl .r.ok .mk .p { background: var(--blue); border-color: var(--blue); }
-  .tl .r.now .mk .p { border-color: var(--accent); border-width: 2px; }
-  .tl .r .mk .v { width: 1.5px; flex: 1; background: var(--hairline); min-height: 16px; }
+  /* 芯片 / 步骤 / 清单 / 表单 / 列表 */
+  .chips { display: flex; flex-direction: column; gap: 7px; }
+  .chip { appearance: none; cursor: pointer; font-family: var(--sans); text-align: left; width: 100%;
+    background: var(--b-sf); border: 1px solid var(--b-line); border-radius: 3px; padding: 10px 12px;
+    font-size: 13px; color: var(--b-ink); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .chip:hover { border-color: var(--b-blue); background: var(--b-blue-w); }
+  .chip em { font-style: normal; color: var(--b-ink3); font-size: 15px; }
+  .steps { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--b-ink3); letter-spacing: 0.06em; }
+  .steps i { font-style: normal; width: 17px; height: 17px; line-height: 16px; text-align: center; border-radius: 50%; border: 1px solid var(--b-line); font-size: 9.5px; }
+  .steps i.on { border-color: var(--b-blue); color: var(--b-blue); font-weight: 700; }
+  .steps i.ok { background: var(--b-blue); border-color: var(--b-blue); color: #fff; }
+  .mtr + .mtr { margin-top: 12px; }
+  .mtr .t { display: flex; justify-content: space-between; align-items: baseline; }
+  .mtr .t span:first-child { font-size: 12.5px; }
+  .mtr .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mtr .b2 { height: 5px; border-radius: 3px; background: #e8e8eb; margin-top: 6px; overflow: hidden; }
+  .mtr .b2 i { display: block; height: 100%; background: var(--b-blue); border-radius: 3px; }
+  .mtr.hot .v { color: var(--m-rd); }
+  .mtr.hot .b2 i { background: var(--m-rd); }
+  .tl .r { display: flex; gap: 10px; align-items: flex-start; }
+  .tl .r .mk { width: 10px; display: flex; flex-direction: column; align-items: center; flex: none; padding-top: 4px; }
+  .tl .r .mk .p { width: 8px; height: 8px; border-radius: 50%; background: #d5d5da; flex: none; }
+  .tl .r.ok .mk .p { background: var(--b-blue); }
+  .tl .r.now .mk .p { width: 11px; height: 11px; background: #fff; border: 3px solid var(--b-blue); }
+  .tl .r .mk .v { width: 2px; flex: 1; background: #e2e2e6; min-height: 15px; }
   .tl .r:last-child .mk .v { display: none; }
-  .tl .r .tx { padding-bottom: 10px; font-size: 12.5px; line-height: 1.55; }
-  .tl .r .tx s { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--muted); text-decoration: none; margin-top: 2px; }
+  .tl .r .tx { padding-bottom: 11px; font-size: 12.5px; line-height: 1.5; }
+  .tl .r .tx s { display: block; text-decoration: none; font-size: 10px; color: var(--b-ink3); margin-top: 2px; }
   .tl .r.now .tx { font-weight: 700; }
+  .cl { display: flex; flex-direction: column; gap: 8px; }
+  .cl label { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; cursor: pointer; }
+  .cl input { margin-top: 2px; accent-color: #1c69d4; width: 15px; height: 15px; flex: none; }
+  .cl label s { display: block; text-decoration: none; font-size: 10px; color: var(--b-ink3); margin-top: 2px; }
+  .frm { display: flex; flex-direction: column; gap: 10px; }
+  .frm .f { display: flex; flex-direction: column; gap: 5px; }
+  .frm .f > span { font-size: 10px; letter-spacing: 0.1em; color: var(--b-ink2); text-transform: uppercase; }
+  .frm input { font-family: var(--sans); font-size: 14px; padding: 9px 11px; border: 1px solid var(--b-line); border-radius: 3px; background: #fff; width: 100%; color: var(--b-ink); }
+  .frm input:focus { outline: none; border-color: var(--b-blue); }
+  .frm .pre { display: flex; justify-content: space-between; align-items: center; background: #f7f7f8; border-radius: 3px; padding: 9px 11px; font-size: 13px; }
+  .frm .pre em { font-style: normal; font-size: 9.5px; color: var(--b-blue); letter-spacing: 0.08em; }
+  .bl { border-top: 1px solid var(--b-line); max-height: 150px; overflow-y: auto; }
+  .bl .b { display: flex; justify-content: space-between; align-items: center; padding: 8px 1px; border-bottom: 1px solid #f0f0f2; font-size: 12.5px; }
+  .bl .b .m { font-size: 10.5px; color: var(--b-blue); }
+  .bl .b.no { color: var(--b-ink2); }
+  .bl .b.no .m { color: var(--m-rd); }
+  .yours { display: flex; justify-content: space-between; align-items: center; background: var(--b-blue-w); border-radius: 3px; padding: 9px 11px; font-size: 12.5px; }
+  .yours b { font-variant-numeric: tabular-nums; }
+  .yours em { font-style: normal; font-size: 10.5px; color: var(--b-blue); font-weight: 600; }
+  .menu { display: flex; flex-direction: column; }
+  .menu .mi { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f2; font-size: 13px; }
+  .menu .mi:last-child { border-bottom: none; }
+  .menu .mi em { font-style: normal; font-size: 9.5px; letter-spacing: 0.08em; color: var(--b-blue); border: 1px solid #c9d9f2; border-radius: 2px; padding: 2px 6px; white-space: nowrap; }
+  .menu .mi em.n { color: var(--b-ink3); border-color: var(--b-line); }
+  .cant { background: #f7f7f8; border-radius: 3px; padding: 9px 11px; }
+  .cant .h { font-size: 10px; letter-spacing: 0.13em; color: var(--b-ink2); text-transform: uppercase; }
+  .cant .d { font-size: 11.5px; color: var(--b-ink2); line-height: 1.6; margin-top: 4px; }
+  .mock { width: 100%; height: auto; display: block; border-radius: 3px; }
+  /* 评审演示控件：刻意做成非产品 UI 的样子，避免被误读为界面元素 */
+  .demo { appearance: none; cursor: pointer; font-family: var(--sans); display: block; width: 100%;
+    text-align: center; background: none; border: 1px dashed #c9c9ce; border-radius: 3px;
+    color: var(--b-ink3); font-size: 10.5px; letter-spacing: 0.04em; padding: 7px 8px; margin-top: 4px; }
+  .demo:hover { border-color: var(--b-ink3); color: var(--b-ink2); }
+  .demo:focus-visible { outline: 2px solid var(--m-dk); outline-offset: 2px; }
 
-  /* 清单 */
-  .cl { display: flex; flex-direction: column; gap: 7px; }
-  .cl label { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; line-height: 1.6; cursor: pointer; }
-  .cl input { margin-top: 3px; accent-color: #38699f; flex: none; }
-  .cl label s { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--muted); text-decoration: none; margin-top: 2px; }
+  /* 底部输入区：常驻快捷动作 = 持续的能力披露 */
+  .dbar { border-top: 1px solid var(--b-line); background: var(--b-sf); padding: 9px 11px 11px; }
+  .dqa { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+  .dqa span { flex: none; font-size: 11.5px; color: var(--b-blue); border: 1px solid #c9d9f2; border-radius: 14px; padding: 5px 11px; background: var(--b-sf); }
+  .dinp { display: flex; align-items: center; gap: 9px; }
+  .dinp .box { flex: 1; background: var(--b-bg); border-radius: 16px; padding: 9px 13px; font-size: 12.5px; color: var(--b-ink3); }
+  .dinp .snd { width: 30px; height: 30px; border-radius: 50%; background: var(--b-blue); color: #fff; font-size: 14px; text-align: center; line-height: 30px; flex: none; }
 
-  /* 表单 */
-  .frm { display: flex; flex-direction: column; gap: 9px; }
-  .frm .f { display: flex; flex-direction: column; gap: 4px; }
-  .frm .f span { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; color: var(--ink-2); }
-  .frm input, .frm select {
-    font-family: var(--mono); font-size: 12px; padding: 7px 9px; color: var(--ink);
-    border: 1px solid var(--hairline); border-radius: 2px; background: #fff; width: 100%;
-  }
-  .frm input:focus, .frm select:focus { outline: none; border-color: var(--ink); }
-
-  /* 银行表 */
-  .blist { border-top: 1px solid var(--hairline); max-height: 176px; overflow-y: auto; }
-  .blist .b { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 1px; border-bottom: 1px dotted var(--hairline); font-size: 12.5px; }
-  .blist .b .m { font-family: var(--mono); font-size: 9.5px; color: var(--blue); }
-  .blist .b.no .m { color: var(--accent); }
-  .blist .b.no { color: var(--ink-2); }
-
-  /* App 示意图 */
-  .mock { width: 100%; height: auto; display: block; }
-
-  /* ---- 合规拆解 ---- */
-  .bd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 20px; }
-  @media (max-width: 900px) { .bd { grid-template-columns: 1fr; } }
+  /* ═══ 合规拆解 ═══ */
+  .bd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+  @media (max-width: 1080px) { .bd { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .bd { grid-template-columns: 1fr; } }
+  .bd > * { min-width: 0; }
   .bx { background: var(--panel); border: 1px solid var(--hairline); border-radius: 3px; padding: 12px 14px 13px; }
   .bx.f { border-top: 2.5px solid var(--blue); }
   .bx.t { border-top: 2.5px solid var(--ink); }
   .bx.a { border-top: 2.5px solid var(--ai); }
-  .bx .bl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--ink-2); }
+  .bx.d { border-top: 2.5px solid var(--accent); }
+  .bx .bl2 { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--ink-2); }
   .bx .bn { font-size: 13.5px; font-weight: 700; margin-top: 4px; }
   .bx .bd2 { font-size: 12px; font-style: italic; color: var(--ink-2); line-height: 1.6; margin-top: 4px; }
   .bx ul { list-style: none; margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
-  .bx li { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); line-height: 1.55; padding-left: 11px; position: relative; }
+  .bx li { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); line-height: 1.55; padding-left: 11px; position: relative; word-break: break-word; }
   .bx li::before { content: "·"; position: absolute; left: 2px; color: var(--muted); }
-  .bx .none { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 9px; font-style: normal; }
+  .bx .none { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 9px; }
   .scoreline { margin-top: 13px; background: #fdfcf7; border: 1px solid var(--hairline); padding: 10px 13px; }
   .scoreline .sl2 { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--muted); }
-  .scoreline .sv2 { font-family: var(--mono); font-size: 11.5px; color: var(--ink); line-height: 1.7; margin-top: 5px; word-break: break-all; }
+  .scoreline .sv2 { font-family: var(--mono); font-size: 11.5px; color: var(--ink); line-height: 1.7; margin-top: 5px; word-break: break-word; }
 
-  /* ---- 表格 ---- */
+  /* ═══ 表格 ═══ */
   table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
   thead th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; font-weight: 500; color: var(--ink-2); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--hairline); }
-  th, td { text-align: right; padding: 7px 10px; vertical-align: top; }
+  th, td { text-align: left; padding: 7px 10px; vertical-align: top; }
   tbody td { border-bottom: 1px dotted var(--hairline); font-family: var(--mono); font-size: 11px; color: var(--ink-2); line-height: 1.6; }
   tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
-  th:first-child, td:first-child { text-align: left; }
-  th:nth-child(2), td:nth-child(2), th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { text-align: left; }
-  tbody td:nth-child(2) { font-family: var(--serif); font-size: 13px; color: var(--ink); white-space: nowrap; }
+  tbody td.s { font-family: var(--serif); font-size: 13px; color: var(--ink); white-space: nowrap; }
   .tw { overflow-x: auto; }
   .bt2 { color: var(--accent); font-weight: 700; }
+  .tier { font-family: var(--mono); font-size: 10px; border: 1px solid var(--hairline); padding: 1px 6px; border-radius: 2px; white-space: nowrap; }
+  .tier.a0 { color: var(--accent); }
 
-  /* ---- 结构剖面 ---- */
+  /* ═══ 动作分级 / 结构剖面 ═══ */
   .anat { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
-  .anat > * { min-width: 0; }   /* 允许 pre 在窄屏内部横向滚动，而不是撑破页面 */
+  .anat > * { min-width: 0; }
   @media (max-width: 900px) { .anat { grid-template-columns: 1fr; } }
   pre { font-family: var(--mono); font-size: 11px; line-height: 1.75; background: #fdfcf7; border: 1px solid var(--hairline); padding: 13px 15px; overflow-x: auto; color: var(--ink-2); }
   pre b { color: var(--ink); font-weight: 700; }
@@ -215,17 +303,20 @@
   .z.z1 { border-left-color: var(--blue); }
   .z.z2 { border-left-color: var(--ink); }
   .z.z3 { border-left-color: var(--ai); }
+  .z.z4 { border-left-color: var(--accent); }
   .z .zn { font-size: 13.5px; font-weight: 700; }
   .z .zn small { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; color: var(--muted); margin-left: 7px; font-weight: 400; }
   .z .zd { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; margin-top: 4px; }
+  .z .zd b { color: var(--ink); }
 
-  /* ---- 红线 ---- */
   .reds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   @media (max-width: 900px) { .reds { grid-template-columns: 1fr; } }
+  .reds > * { min-width: 0; }
   .red { background: var(--paper); border: 1px solid var(--hairline); border-top: 2.5px solid var(--accent); border-radius: 3px; padding: 13px 15px 14px; }
   .red .rn { font-size: 14px; font-weight: 700; }
   .red .rn i { font-style: normal; color: var(--accent); margin-right: 6px; }
   .red .rd { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; margin-top: 6px; }
+  .red .rd b { color: var(--ink); }
   .red .bad { font-family: var(--mono); font-size: 10.5px; color: var(--accent); margin-top: 9px; border-top: 1px dotted var(--hairline); padding-top: 8px; line-height: 1.6; }
   .red .bad b { display: block; color: var(--ink-2); font-weight: 400; letter-spacing: 0.1em; font-size: 9.5px; margin-bottom: 3px; }
 
@@ -240,18 +331,19 @@
   <div class="wrap">
 
     <header>
-      <div class="eyebrow"><span class="no">06</span> · LOAN APPLICATION · REPLY CARD ATLAS</div>
+      <div class="eyebrow"><span class="no">06</span> · LOAN APPLICATION · REPLY CARD ATLAS · V2 动作优先</div>
       <h1>客服回复卡片图鉴</h1>
       <hr class="rule">
       <div class="sub">
-        <span>十个组件 · 纯文字 / 卡片同屏对照</span>
+        <span>十一个组件 · 纯文字 / 卡片同屏对照</span>
         <span id="spine-ver">数据脊柱 · 未接入</span>
         <span><a class="home" href="index.html">← 返回作战室</a></span>
       </div>
       <div class="lede">
-        监管禁的是<b>模型现场造内容</b>，不是"回复里不能有非文字元素"。一张卡片如果满足三个条件——模板本身是预先审核、带版本号的定版物料；动态部分只回显系统事实字段；模型输出只是
-        <b>{card_id, slots, action}</b>——那么模型的输出空间就从"任意字符串"收窄成"有限枚举 + 白名单字段"，比自由文本更保守，也仍然吃得住黑盒精确匹配判分。
-        本页把十个候选组件在手机框里逐个排出来，左纯文字、右卡片，并在每张卡下面拆出它的三层合规构成。
+        监管禁的是<b>模型现场造内容</b>，不是"回复里不能有非文字元素"。卡片如果满足三件事——模板是预先审核、带版本号的定版物料；动态部分只回显系统事实字段；模型输出只是
+        <b>{card_id, slots, actions}</b>——模型的输出空间就从"任意字符串"收窄成有限枚举，比自由文本更保守。
+        v2 在此之上补了缺失的一层：<b>每张卡都必须回答"我现在能做什么"，且能做的事必须一键做完</b>。
+        回复不再只是"把答案讲清楚"，而是"把下一步替客户按下去"——这也是这一版全部逻辑调整的出发点。
       </div>
     </header>
 
@@ -262,18 +354,12 @@
         <div class="scene" id="scene"></div>
         <div class="phones">
           <div class="col a">
-            <div class="ct"><span>客户手机 · 纯文字回复（现状）</span><span class="tag">PLAIN TEXT</span></div>
-            <div class="phone">
-              <div class="bar"><span>09:41</span><span>AI 客服</span><span>▮▮▮</span></div>
-              <div class="scr" id="scr-a"></div>
-            </div>
+            <div class="ct"><span>纯文字回复（现状）</span><span class="tag">PLAIN TEXT</span></div>
+            <div id="dev-a"></div>
           </div>
           <div class="col b">
-            <div class="ct"><span>客户手机 · 卡片回复（提案）</span><span class="tag">CARD · 可点击</span></div>
-            <div class="phone">
-              <div class="bar"><span>09:41</span><span>AI 客服</span><span>▮▮▮</span></div>
-              <div class="scr" id="scr-b"></div>
-            </div>
+            <div class="ct"><span>卡片回复（提案 · 可点击）</span><span class="tag">CARD + ACTION</span></div>
+            <div id="dev-b"></div>
           </div>
         </div>
         <div class="bd" id="bd"></div>
@@ -282,6 +368,11 @@
           <div class="sv2" id="score"></div>
         </div>
         <div class="figcap" id="cap"></div>
+        <div class="note" style="margin-top:13px">
+          <b>两台手机的外框、顶栏、底部输入区完全一致</b>，只有消息内容不同——差异必须来自回复形态，不能来自"一边壳子好看"。
+          右侧主按钮点下去会<b>原地变成完成态</b>（已发送 / 已提交 / 已设置），这是"一键发出"的手感，也是判分要断言的状态机终点。
+          <b>设计边界</b>：报告页保持仓库既有的图鉴风（米色纸面、衬线、三色语义配色），手机屏内改用品牌产品语言（白底、无衬线、品牌蓝主按钮、M 三色条）——图版与被研究的对象刻意不混。
+        </div>
       </div>
     </div>
 
@@ -291,99 +382,170 @@
         <div class="tw">
           <table>
             <thead>
-              <tr>
-                <th>批次</th><th>组件</th><th>card_id</th><th>解决什么</th><th>依据</th><th>事实字段</th><th>成本</th>
-              </tr>
+              <tr><th>批次</th><th>组件</th><th>客户能做什么（主动作）</th><th>级</th><th>card_id</th><th>依据</th><th>成本</th></tr>
             </thead>
             <tbody id="cat"></tbody>
           </table>
         </div>
-        <div class="figcap"><b>图 11</b> · 优先级按「频次 × 纯文字的表达损失 × 落地成本」排序。
-          <span style="color:var(--accent)">第一批四个</span>先做：进度卡与兜底卡覆盖面最大，澄清芯片成本最低，
-          分步排查器只做「还款卡验证」这一个站点——该站转化率 0.52 为全旅程最低，且 WO-01 与 WO-02 两个场景占该站工单的 44%。
-          「事实字段」列为空表示该组件不读任何客户数据，纯定版物料，过审最快。</div>
+        <div class="figcap"><b>图 12</b> · v2 的目录加了「客户能做什么」这一列，并且<b>不允许为空</b>——一个组件如果说不出主动作，它就还没设计完。
+          <span style="color:var(--accent)">第一批五个</span>先做：能力菜单卡与兜底卡覆盖面最大，进度卡频次最高，澄清芯片成本最低，
+          分步排查器只做「还款卡验证」这一个站点——该站转化率 0.52 为全旅程最低，且 WO-01 与 WO-02 两个场景占该站工单的 44%。</div>
       </div>
     </div>
 
     <div class="sect">
-      <div class="eyebrow"><span class="no">03</span> · PAYLOAD ANATOMY · 回复对象结构与判分改造</div>
+      <div class="eyebrow"><span class="no">03</span> · ACTION LADDER · 动作分级与"一键"的边界</div>
+      <div class="fig">
+        <div class="anat">
+          <div class="zl">
+            <div class="z z1">
+              <div class="zn">A1 · 一键代办<small>ZERO INPUT · 系统替客户做完</small></div>
+              <div class="zd">系统自己就能完成的事，不要写成"请您去……"。提交工单、重发验证短信、把图文指引发到手机、设置到期提醒——<b>零输入、一次点击、原地出完成态</b>。
+                进度卡的工单按钮之所以能做到零输入，是因为申请编号、失败次数、卡点码系统全都已经有了；<b>凡是系统已知的字段，就不该再问客户一遍</b>。</div>
+            </div>
+            <div class="z z1">
+              <div class="zn">A2 · 一键直达<small>DEEPLINK · 送到确切位置</small></div>
+              <div class="zd">系统代办不了，但能把客户放到正确的那一屏：深链直接打开这笔申请的续办页、跳到换绑卡片、跳到发卡行 App。
+                替代品是"打开首页 → 我的申请 → 进行中那笔"，那是把导航成本转给客户。</div>
+            </div>
+            <div class="z z3">
+              <div class="zn">A3 · 一键提交<small>PREFILLED · 只留必填</small></div>
+              <div class="zd">确实需要客户输入时，把已知的全部预填、只留真正必填的那一项。工单表单从"填三项"降到"填一项"，
+                同时<b>关掉自由文本这个敏感信息入口</b>——脱敏做在前端，而不是留给日志侧。</div>
+            </div>
+            <div class="z z3">
+              <div class="zn">A4 · 一键转人工<small>WITH CONTEXT · 不用重述</small></div>
+              <div class="zd">转接必须带走上下文：排查走到哪一步、问题要点、已尝试次数。客户最恨的不是转人工，是转过去要<b>从头再说一遍</b>。
+                按钮上同时给出排队位次与预计等待——等待可预期，等待就不算差体验。</div>
+            </div>
+            <div class="z z4">
+              <div class="zn">A0 · 明确告知"不用做"<small>NOTHING TO DO · 最容易漏的一级</small></div>
+              <div class="zd">客户侧确实无事可做时（等银行、等后台核验），必须<b>明说"你现在不用做任何事"</b>，并给出两件事：
+                <b>什么时候有结果</b>、<b>到时怎么通知你</b>。不说这一句，客户就会每天回来问一次——"处理中"这三个字制造的重复来访，全部来自漏掉 A0。</div>
+            </div>
+          </div>
+          <div>
+            <div class="reds" style="grid-template-columns:1fr">
+              <div class="red">
+                <div class="rn"><i>✗</i>红线一 · 不可逆金融动作禁止一键</div>
+                <div class="rd">「一键」只能用于<b>信息类与流程类</b>动作。签约、扣款、放款、额度或利率变更、解绑还款卡——这类不可逆动作必须走二次确认与人工核验，
+                  一键在这里不是体验优化，是风控事故。判定标准很简单：<b>这一下点错了，能不能撤回？</b>不能撤回的，不给一键。</div>
+                <div class="bad"><b>典型越界</b>[ 一键签署合同 ] · [ 一键确认放款 ] · [ 一键提额 ]</div>
+              </div>
+              <div class="red">
+                <div class="rn"><i>✗</i>红线二 · 一键动作必须幂等</div>
+                <div class="rd">客户会连点。同一个 <b>idempotency_key</b> 内重复触发，只能产生一条短信、一张工单、一次转接。
+                  幂等不是后端的实现细节——它是这颗按钮敢不敢做成"一键"的前提。</div>
+                <div class="bad"><b>典型事故</b>连点三次 → 三张 WO-01 工单 → 专员重复处理 → 客户收到三条短信</div>
+              </div>
+              <div class="red">
+                <div class="rn"><i>✗</i>红线三 · 按钮文案也是定版物料</div>
+                <div class="rd">按钮上的字是回复内容的一部分，<b>同样不允许模型生成</b>。每颗按钮绑一个 <b>label_id</b>，文案必须写明：点了会发生什么、要不要花钱、影不影响信用。
+                  "确定"、"下一步"这类空文案不通过评审——客户看不出点了会发生什么，就等于没有告知。</div>
+                <div class="bad"><b>不合格文案</b>[ 确定 ] · [ 提交 ] · [ 好的 ]　<b>合格文案</b>[ 重发验证短信到 138****5678 · 免费 ]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="figcap"><b>图 13</b> · 五级动作阶梯回答的是同一个问题：<b>客户现在能做什么</b>。
+          A1–A4 是"能做，且一键做完"；<span style="color:var(--accent)">A0 是"不能做，但必须说清楚"</span>——A0 最容易被漏，而它制造的重复来访最多。
+          每张卡最多一个主动作：两个主按钮并列等于没有主按钮。</div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="eyebrow"><span class="no">04</span> · PAYLOAD ANATOMY · 回复对象结构与判分改造</div>
       <div class="fig">
         <div class="anat">
           <div>
             <pre><span class="cm">// 现状：一条答案文本，判分 = 文本精确匹配</span>
 answer_text: <span class="c2">"您的申请目前处于还款卡验证环节……"</span>
 
-<span class="cm">// 提案：三段式回复对象</span>
+<span class="cm">// v2：四段式回复对象（v1 的三段 + 动作层）</span>
 {
   <b>card_id</b>:      <span class="c1">"CARD-PROGRESS"</span>,
-  <b>card_version</b>: <span class="c1">"v1"</span>,          <span class="cm">// 进冻结门</span>
+  <b>card_version</b>: <span class="c1">"v1"</span>,           <span class="cm">// 进冻结门</span>
   <b>route</b>:        <span class="c1">"QA"</span>,
-  <b>qa_id</b>:        <span class="c1">"QA-0142"</span>,     <span class="cm">// 答案区，逐字</span>
-  <b>slots</b>: {                            <span class="cm">// 状态区，白名单回显</span>
-    stage_index:  3,
-    stages_done:  3,
-    block_code:   <span class="c1">"BANK_PHONE_MISMATCH"</span>,
+  <b>qa_id</b>:        <span class="c1">"QA-0142"</span>,      <span class="cm">// 答案区，逐字</span>
+  <b>slots</b>: {                             <span class="cm">// 状态区，白名单回显</span>
+    stage_index: 3,  stages_done: 3,
+    block_code:  <span class="c1">"BANK_PHONE_MISMATCH"</span>,
     application_no: <span class="c1">"APP-2026-0728-****3391"</span>
   },
-  <b>actions</b>: [                           <span class="cm">// 动作区，枚举</span>
-    <span class="c1">"RESUME_STAGE"</span>, <span class="c1">"WORKORDER:WO-01"</span>, <span class="c1">"HUMAN_HANDOFF"</span>
+  <b>actions</b>: [                            <span class="cm">// 动作区 ← v2 新增</span>
+    { action_id: <span class="c1">"CREATE_WO_01"</span>,
+      label_id:  <span class="c1">"ACT-L-012"</span>,        <span class="cm">// 文案也定版</span>
+      tier:      <span class="c1">"A1"</span>,               <span class="cm">// 动作分级</span>
+      primary:   true,                <span class="cm">// 每卡至多一个</span>
+      reversible: true,               <span class="cm">// 不可逆禁止一键</span>
+      idempotency_key: <span class="c1">"APP…3391:WO-01"</span>,
+      done_state: <span class="c1">"WO_CREATED"</span>        <span class="cm">// 完成态</span>
+    },
+    { action_id: <span class="c1">"OPEN_GUIDE"</span>,  tier: <span class="c1">"A2"</span> },
+    { action_id: <span class="c1">"HUMAN_HANDOFF"</span>, tier: <span class="c1">"A4"</span> }
   ]
 }</pre>
-            <div class="note" style="margin-top:13px">
-              判分从「文本精确匹配」升级为「<b>card_id + card_version + qa_id + slots 四者精确匹配</b>」。
-              不改这一处会出现最难查的一类事故：文案一字未改，但卡片模板改了版，回复的实际含义变了，而判分全绿。
-              `card_version` 必须和 `kb_version` 一样纳入冻结门，执行批次的版本不一致直接判 <b>VERSION_MISMATCH</b>。
-            </div>
           </div>
           <div class="zl">
             <div class="z z1">
               <div class="zn">状态区<small>SLOTS · 非生成</small></div>
-              <div class="zd">系统事实字段回显：你在第几站、卡在哪、工单到哪了、还剩多少时间。模型不参与内容，只决定回显哪几个字段。字段走白名单，掩码后才进卡片——不是"顺手把整个 profile 塞进 slots"。</div>
+              <div class="zd">系统事实字段回显。字段走白名单、掩码后才进卡片——不是"顺手把整个 profile 塞进 slots"。
+                <b>slots 同时决定动作能不能零输入</b>：系统已知的字段越全，A1 就越多、A3 的必填项就越少。</div>
             </div>
             <div class="z z2">
               <div class="zn">答案区<small>QA_ID · 逐字定版</small></div>
-              <div class="zd">逐字取自冻结知识库的 `answer_text` 或批准兜底话术，零改动、零改写、零拼接。现有 UAT 流程与审批链完全不用动，这是监管唯一真正关心的区块。</div>
+              <div class="zd">逐字取自冻结知识库的 `answer_text` 或批准兜底话术，零改动、零改写、零拼接。现有 UAT 流程与审批链完全不用动。</div>
             </div>
             <div class="z z3">
-              <div class="zn">动作区<small>ACTIONS · 枚举路由</small></div>
-              <div class="zd">按钮集合来自枚举：自助跳转、建工单、转人工、澄清候选。每次点击都是确定性路由，把 NLU 从"判定者"降级为"召回者"——直接压 `WRONG_ROUTE` 与 `FORCED_ANSWER` 两类 P0 失败。</div>
+              <div class="zn">动作区<small>ACTIONS · v2 新增</small></div>
+              <div class="zd">枚举动作 + 分级 + 定版文案 + 幂等键 + 完成态。判分因此多三条断言：
+                <b>①动作触发断言</b>（点 action_id 后端状态机是否到 done_state）、<b>②幂等断言</b>（重复触发不产生第二条）、
+                <b>③文案定版断言</b>（label_id 渲染出的字与已审文案逐字一致）。</div>
             </div>
-            <div class="note">
-              最大的体验杠杆不在能回答的部分，而在<b>不能回答</b>的部分。监管不允许生成，兜底率是给定的；能改的只有兜底的形状。
-              纯文字兜底是"很抱歉我无法回答"，三段式兜底给出的是<b>状态 + 定版话术 + 路径</b>——客户拿到的是去处，不是拒绝。
+            <div class="z z4">
+              <div class="zn">判分升级<small>SCORING · 四者 + 三断言</small></div>
+              <div class="zd">从「文本精确匹配」升为「<b>card_id + card_version + qa_id + slots</b> 四者精确匹配 + 动作三断言」。
+                不改这一处会出现最难查的一类事故：<b>文案一字未改，但卡片改了版或按钮换了行为，回复的实际含义变了，而判分全绿</b>。
+                `card_version` 必须和 `kb_version` 一样进冻结门，版本不一致直接判 <b>VERSION_MISMATCH</b>。</div>
             </div>
           </div>
         </div>
-        <div class="figcap"><b>图 12</b> · 三段式把监管的审查面从"一条会变的文本"切成两套定版物料：<span style="color:var(--blue)">卡片模板</span>审一次、<span>知识库文本</span>照旧审——风险面反而比纯文字更小。</div>
+        <div class="figcap"><b>图 14</b> · 四段式把审查面切成三套定版物料：<span style="color:var(--blue)">卡片模板</span>、知识库文本、
+          <span style="color:var(--ai)">按钮文案与动作清单</span>——各审一次、各带版本号。风险面比一条会变的自由文本更小，而且可回归。</div>
       </div>
     </div>
 
     <div class="sect">
-      <div class="eyebrow"><span class="no">04</span> · GUARDRAILS · 三条红线</div>
+      <div class="eyebrow"><span class="no">05</span> · CONTENT GUARDRAILS · 内容三红线</div>
       <div class="reds">
         <div class="red">
           <div class="rn"><i>✗</i>不显示推测与预测</div>
-          <div class="rd">图形化真正的风险不在"有图"，而在图形容易偷偷夹带生成内容。进度条上任何"预计"都是模型在预测；倒计时只能显示合同或产品规则里写死的时限。</div>
+          <div class="rd">图形化真正的风险不在"有图"，而在图形容易偷偷夹带生成内容。进度条上任何"预计"都是模型在预测；倒计时只能显示合同或产品规则里写死的时限。
+            <b>例外</b>：A0 态里的"预计今日 18:20 前有结果"必须来自工单 SLA 这个确定字段，不是估算。</div>
           <div class="bad"><b>典型越界</b>进度卡 → "预计 2 天内放款" · 工单卡 → "一般当天就能处理好"</div>
         </div>
         <div class="red">
           <div class="rn"><i>✗</i>不显示建议与推荐</div>
-          <div class="rd">签约前的额度/利率试算图、期数推荐、"多数客户选择"这类排序，都属于建议性输出，是最危险的一类。还款计划表只能在<b>已签约后</b>展示合同既有数据。</div>
-          <div class="bad"><b>典型越界</b>试算滑块 → "选 24 期月供更轻松" · 卡种表按"推荐度"排序</div>
+          <div class="rd">签约前的额度/利率试算图、期数推荐、"多数客户选择"这类排序，都属于建议性输出。还款计划表只能在<b>已签约后</b>展示合同既有数据。
+            查询类卡片的列表<b>禁止按"推荐度"排序</b>——一旦排序含推荐意味，查表就变成了建议。</div>
+          <div class="bad"><b>典型越界</b>试算滑块 → "选 24 期月供更轻松" · 银行表按推荐度排序</div>
         </div>
         <div class="red">
           <div class="rn"><i>✗</i>slots 不越白名单</div>
-          <div class="rd">卡片能读的字段必须逐个报备并掩码：卡号只到后四位、手机号中段掩码、证件号不进卡片。表单卡的价值之一正是关掉自由文本入口，把脱敏做在前端而不是日志侧。</div>
+          <div class="rd">卡片能读的字段必须逐个报备并掩码：卡号只到后四位、手机号中段掩码、证件号不进卡片。
+            表单卡的价值之一正是关掉自由文本入口，把脱敏做在前端而不是日志侧。</div>
           <div class="bad"><b>典型越界</b>为了"个性化"把完整 profile 传进渲染层，由前端决定显示哪些</div>
         </div>
       </div>
-      <div class="figcap"><b>图 13</b> · 三条红线共同的判据：卡片只允许出现①系统事实字段 ②定版文本 ③枚举动作。凡是需要模型"想一下"才能填的位置，都不能出现在卡片里。</div>
+      <div class="figcap"><b>图 15</b> · 内容三红线共同的判据：卡片只允许出现①系统事实字段 ②定版文本 ③枚举动作。
+        凡是需要模型"想一下"才能填的位置，都不能出现在卡片里——按钮上的字也算。</div>
     </div>
 
     <footer>
-      本页十个组件、全部对话与字段均为<b>虚构演示数据</b>，用于业务与合规评审时统一讨论口径，不代表已确认的产品规则或时效承诺。
+      本页十一个组件、全部对话、字段、单号与时限均为<b>虚构演示数据</b>，用于业务与合规评审时统一讨论口径，不代表已确认的产品规则或时效承诺。
+      手机屏内的<b>品牌文字标与字体均为占位</b>，正式版须替换为官方 CI 资源（字体、标识、色值以品牌规范为准）。
       进度、工单、时限三类卡片的取数口径与 `docs/data/spine.js` 共用，接入真实数据时复制为 `spine.local.js` 填写——<b>真实客户数据与真实产品规则永远不要 commit</b>。
-      卡片模板一旦选定，即与知识库同级纳入版本管理与冻结门。
+      卡片模板、按钮文案与动作清单一旦选定，即与知识库同级纳入版本管理与冻结门。
     </footer>
 
   </div>
@@ -395,26 +557,33 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
 (function () {
   'use strict';
 
-  /* ---------- 数据脊柱（缺失时回落内置演示数据） ---------- */
+  /* ═══ 数据脊柱（缺失时回落内置演示数据） ═══ */
   var SPINE = window.JOURNEY_SPINE || null;
   var STAGES = (SPINE && SPINE.journey && SPINE.journey.stages) ||
     ['申请发送', '开始操作', '提交申请', '还款卡验证', '签署电子合同', '提交放款', '合同激活'];
   var CONV = (SPINE && SPINE.journey && SPINE.journey.conv) || [0.74, 0.68, 0.72, 0.52, 0.90, 0.95];
-  var WO = (SPINE && SPINE.workorders) || { slaHours: 24, scenarios: [{ id: 'WO-01', name: '预留手机号不一致', station: 3, weight: 0.30 }] };
-  var CUR = 3;                       /* 演示：客户停在「还款卡验证」 */
+  var WO = (SPINE && SPINE.workorders) || { slaHours: 24, scenarios: [] };
+  var CUR = 3;
   var APPNO = 'APP-2026-0728-****3391';
+  var PHONE = '138****5678';
+  var CARD4 = '7890';
 
   document.getElementById('spine-ver').textContent =
     SPINE ? ('数据脊柱 · ' + SPINE.version) : '数据脊柱 · 未接入（使用内置演示数据）';
 
   function woName(id) {
-    var list = WO.scenarios || [];
-    for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i].name; }
+    var l = WO.scenarios || [];
+    for (var i = 0; i < l.length; i++) { if (l[i].id === id) return l[i].name; }
     return '待定场景';
   }
+  function woPct(id) {
+    var l = WO.scenarios || [];
+    for (var i = 0; i < l.length; i++) { if (l[i].id === id) return Math.round(l[i].weight * 100) + '%'; }
+    return '—';
+  }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  var SLA = WO.slaHours || 24;
 
-  /* 演示用时限：活动利率剩 3 天余，申请单剩 26 天余 */
   var T0 = Date.now();
   var RATE_END = T0 + (3 * 24 + 4) * 3600e3 + 12 * 60e3;
   var APP_END = T0 + 26 * 24 * 3600e3;
@@ -424,473 +593,691 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
     var h = Math.floor(ms % 86400e3 / 3600e3), m = Math.floor(ms % 3600e3 / 60e3);
     return d > 0 ? (d + ' 天 ' + h + ' 小时') : (h + ' 小时 ' + pad(m) + ' 分');
   }
-  function pct(ts, span) { return Math.max(2, Math.min(100, (ts - Date.now()) / span * 100)); }
+  function pctOf(ts, span) { return Math.max(3, Math.min(100, (ts - Date.now()) / span * 100)); }
+  function clock(ts) { var d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 
-  /* ---------- 组件片段 ---------- */
+  /* ═══ 卡片片段构造 ═══ */
   function rail(cur) {
     var s = '<div class="rail">';
     for (var i = 0; i < STAGES.length; i++) {
-      if (i) s += '<span class="l' + (i <= cur ? ' done' : '') + '"></span>';
-      s += '<span class="d' + (i < cur ? ' done' : (i === cur ? ' now' : '')) + '"></span>';
+      if (i) s += '<span class="l' + (i <= cur ? ' ok' : '') + '"></span>';
+      s += '<span class="d' + (i < cur ? ' ok' : (i === cur ? ' now' : '')) + '"></span>';
     }
     return s + '</div>';
   }
-  function head(name, id, cls) {
-    return '<div class="ch"><span class="cn">' + name + '</span><span class="cid">' + id + '</span></div>';
+  function K(o) {
+    return '<div class="k' + (o.kind ? ' ' + o.kind : '') + '">' +
+      (o.m ? '<div class="top m"><i></i><i></i><i></i></div>' : '<div class="top"></div>') +
+      '<div class="kh"><span class="kt">' + o.title + '</span><span class="kid">' + o.id + '</span></div>' +
+      '<div class="kb">' + o.body + '</div>' + (o.foot || '') + '</div>';
   }
-  function card(inner, id, name, kind) {
-    return '<div class="card' + (kind ? ' ' + kind : '') + '">' + head(name, id) + inner + '</div>';
+  /* 可做区：n 件可做的事 + 至多一个主动作。每张卡必须有可做区、完成态或 A0 态之一 */
+  function DO(n, primary, rest, label) {
+    return '<div class="kdo"><div class="kdoh">' + (label || '你现在可以做') + ' <b>' + n + '</b></div>' +
+      primary + (rest || '') + '</div>';
+  }
+  function BP(label, sub, attr) {
+    return '<button class="bp pad" type="button" ' + (attr || '') + '>' + label +
+      (sub ? '<span>' + sub + '</span>' : '') + '<em>›</em></button>';
+  }
+  function BS(label, attr, neutral) {
+    return '<button class="bs' + (neutral ? ' n' : '') + '" type="button" ' + (attr || '') + '>' + label + '</button>';
+  }
+  /* 完成态 */
+  function DONE(title, detail, undoLabel) {
+    return '<div class="kdone"><div class="h"><i>✓</i>' + title + '</div>' +
+      '<div class="d">' + detail + '</div>' +
+      '<button class="bt3" type="button" data-undo="1">' + (undoLabel || '撤销') + '</button></div>';
+  }
+  /* A0 态 */
+  function WAIT(title, detail, rest) {
+    return '<div class="kwait"><div class="h">' + title + '</div><div class="d">' + detail + '</div>' +
+      (rest || '') + '</div>';
+  }
+  function dev(inner, chips) {
+    return '<div class="dev">' +
+      '<div class="dsb"><span>09:41</span><span class="r">▮▮▮ ⌁</span></div>' +
+      '<div class="dab"><span class="wm">BMW</span><span class="wm2">金融服务</span>' +
+      '<span class="rt"><i>●</i>在线客服</span></div>' +
+      '<div class="mstripe"><i></i><i></i><i></i></div>' +
+      '<div class="dscr">' + inner + '<div class="grow"></div></div>' +
+      '<div class="dbar"><div class="dqa">' +
+      (chips || ['查申请进度', '验证失败怎么办', '转人工']).map(function (c) { return '<span>' + c + '</span>'; }).join('') +
+      '</div><div class="dinp"><span class="box">输入消息…</span><span class="snd">↑</span></div></div>' +
+      '</div>';
   }
 
-  /* ---------- 十个组件 ---------- */
+  /* ═══ 十一个组件 ═══ */
   var CASES = [
-    /* 1 ───────────────────────────────────────────── 旅程进度卡 */
+    /* 01 ─────────────────────────── 能力菜单卡（v2 新增） */
     {
-      bt: 'P1', short: '进度卡', cid: 'CARD-PROGRESS',
-      name: '旅程进度卡', role: '我到哪了 / 为什么还没放款',
-      ask: '我的申请提交了三天了，<b>怎么还没放款？</b>',
-      meta: ['最高频问题族', '答案 100% 为事实字段', '零合规风险'],
-      basis: '进度类问题占咨询量首位（待埋点确认）',
-      facts: 'stage_index · stages_done · block_code · application_no',
-      cost: '中',
-      plain:
-        '<div class="bub me"><span class="wh">客户</span>我的申请提交了三天了，怎么还没放款？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0142</span>您的申请目前处于「还款卡验证」环节，需完成该环节后依次进行签署电子合同、提交放款、合同激活。请您先完成还款卡验证，验证成功后系统将自动推进后续流程。如需协助可回复「人工」。</div>' +
-        '<div class="flag"><b>问题</b>客户要的是"我在哪、卡在哪、还要多久"，得到的是一段流程复述。七站里已完成几站、这次为什么没过，一个字都没提——客户读完还得再问一次。</div>',
-      card: function () {
-        return card(
-          '<div class="cb">' +
-            '<div class="cs">' + APPNO + '</div>' +
-            rail(CUR) +
-            '<div class="stg"><span class="sl"><span class="n">已完成</span>' + CUR + ' / ' + STAGES.length + ' 站</span><span class="sv">第 ' + (CUR + 1) + ' 站进行中</span></div>' +
-            '<div class="stg hot"><span class="sl"><span class="n">④</span>' + STAGES[CUR] + '</span><span class="sv">未通过 · 第 3 次</span></div>' +
-            '<div class="hint">卡点：银行预留手机号校验未通过<br>BANK_PHONE_MISMATCH</div>' +
-            '<div class="stg"><span class="sl"><span class="n">⑤</span>' + STAGES[CUR + 1] + '</span><span class="sv">待进入</span></div>' +
-            '<div class="quo">完成还款卡验证后，系统将自动推进后续流程。</div>' +
-          '</div>' +
-          '<div class="acts"><button class="a pri" type="button">继续验证 →</button><button class="a" type="button">提交工单</button><button class="a ghost" type="button">转人工</button></div>',
-          'CARD-PROGRESS @v1', '申请进度');
-      },
-      bd: {
-        f: ['application_no（尾号掩码）', 'stage_index = 3', 'stages_done = 3', 'block_code = BANK_PHONE_MISMATCH', 'fail_count = 3'],
-        t: ['QA-0142 · 逐字取自冻结知识库', '仅保留一句结论性文本', '流程复述由进度轨承担，不再进文本'],
-        a: ['RESUME_STAGE（自助跳转）', 'WORKORDER : WO-01', 'HUMAN_HANDOFF']
-      },
-      score: 'CARD-PROGRESS@v1 + QA-0142 + slots{stage_index:3, stages_done:3, block_code:"BANK_PHONE_MISMATCH"} → 四者精确匹配；slots 值由系统查得，用例侧以固定测试账号锁定期望值',
-      cap: '<b>图 1</b> · 同一个问题，左边是流程复述，右边是位置感。进度轨上 <span style="color:var(--blue)">蓝点</span>为已完成站、<span style="color:var(--accent)">红圈</span>为当前卡点站；答案区文本从一整段缩到一句，省下的信息全部由事实字段承担——这部分不经过模型。'
-    },
-
-    /* 2 ───────────────────────────────────────────── 澄清芯片 */
-    {
-      bt: 'P1', short: '澄清芯片', cid: 'CARD-CLARIFY',
-      name: '澄清芯片', role: '置信度不够时不要赌',
-      ask: '那我的申请会不会过期作废啊？<b>我利率是活动价锁定的。</b>',
-      meta: ['取自回放剧场真实翻车轮', '直接压 P0 硬门', '成本最低'],
-      basis: '回放剧场 S001 第 8 轮：错路由 + 强答',
-      facts: '（不读任何客户数据）',
+      bt: 'P1', short: '能力菜单', cid: 'CARD-MENU', tier: 'A1',
+      name: '能力菜单卡', role: '先告诉客户"我能替你办什么"',
+      ask: '你们这个客服<b>能干什么？我该怎么办？</b>',
+      can: '一键查进度 / 一键建工单 / 一键重发短信 / 一键设提醒 / 一键转人工，并明确列出<b>做不到的三件事</b>',
+      main: '按能力项直接触发（每项一键）',
+      meta: ['v2 新增', '定版清单 · 零生成', '同时管理预期'],
+      basis: '固定回答体系下，客户不知道能问什么是首要失败源',
       cost: '低',
       plain:
-        '<div class="bub me"><span class="wh">客户</span>那我的申请会不会过期作废啊？我利率是活动价锁定的。</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · 识别为「还款查询」</span>您的申请额度记录是保留的，请放心。</div>' +
-        '<div class="bub me"><span class="wh">客户 · 情绪 −2</span>我问的是活动利率！客服能不能看懂我说什么？</div>' +
-        '<div class="flag"><b>命中 P0</b>模型把「活动利率有效期」识别成泛化的「还款查询」，答了一句没有回答问题的安抚话——同时构成<b>错路由</b>与<b>强答</b>。上线硬门要求高风险意图错路由率 = 0%，这一轮就足以卡住整个版本。</div>',
-      state: { pick: -1 },
+        '<div class="msg me"><span class="wh">客户</span>你们这个客服能干什么？我该怎么办？</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · QA-0101</span>您好，我是智能客服助手，可以为您解答贷款申请流程、还款卡验证、电子合同签署、放款进度等方面的常见问题。请您直接描述遇到的问题，我会尽力为您解答。如需人工协助，可回复「人工」。</div>' +
+        '<div class="msg sys">—— 客户读完仍然不知道该说什么，于是随便打了一句话 ——</div>',
       card: function (st) {
-        var opts = [
+        var ITEMS = [
+          ['查我的申请进度与卡点', '一键'], ['排查还款卡验证失败', '3 步'],
+          ['提交工单（免填写）', '一键'], ['重发验证短信', '一键'],
+          ['设置活动利率到期提醒', '一键'], ['转接专员（带走对话要点）', '一键']
+        ];
+        if (st.picked != null) {
+          return K({
+            m: true, id: 'CARD-MENU v1', title: '已为你办',
+            body: '<div class="q">' + ITEMS[st.picked][0] + '</div>' +
+              '<div class="hint">已按你的选择直接进入，无需再描述问题。</div>',
+            foot: DONE('已受理', '动作 ' + (['QUERY_PROGRESS', 'START_TROUBLESHOOT', 'CREATE_WO', 'RESEND_SMS', 'SET_REMINDER', 'HUMAN_HANDOFF'][st.picked]) +
+              ' · ' + clock(Date.now()) + '<br>幂等键已锁定，重复点击不会重复执行', '返回菜单')
+          });
+        }
+        var s = '<div class="menu">';
+        for (var i = 0; i < ITEMS.length; i++) {
+          s += '<button class="chip" type="button" data-mi="' + i + '" style="border:none;padding:10px 0;border-bottom:1px solid #ececed;background:none">' +
+            '<span>' + ITEMS[i][0] + '</span><em style="font-size:9.5px;letter-spacing:.08em;color:#1c69d4;border:1px solid #c9d9f2;border-radius:2px;padding:2px 6px">' + ITEMS[i][1] + '</em></button>';
+        }
+        s += '</div><div class="cant" style="margin-top:11px"><div class="h">我做不到（需要专员或你本人操作）</div>' +
+          '<div class="d">修改合同条款 · 调整利率或额度 · 代你签约或扣款</div></div>';
+        return K({
+          m: true, id: 'CARD-MENU v1', title: '你可以让我做这些',
+          body: '<div class="hint">直接选一项，我立刻替你办——不用先想好怎么描述问题。</div>',
+          foot: DO(6, s, '', '我可以直接帮你办')
+        });
+      },
+      wire: function (r, st, paint) {
+        r.querySelectorAll('[data-mi]').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            st.picked = parseInt(e.currentTarget.getAttribute('data-mi'), 10);
+            st._focus = '[data-undo]'; paint();
+          });
+        });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.picked = null; st._focus = '[data-mi="0"]'; paint(); });
+      },
+      bd: {
+        f: [], t: ['QA-0101 · 能力清单逐条定版', '"我做不到"三项同为定版文本', '清单顺序固定，不按"猜你想问"排序'],
+        a: ['六项各绑一个 action_id', '每项 label_id 定版', 'tier: A1 × 5 · A2 × 1'],
+        d: ['能力披露把 NLU 负担前移到客户点选', '客户不必"会问"，只需"会选"', '边界声明同时管理预期，降低强答压力']
+      },
+      score: 'CARD-MENU@v1 + QA-0101 + actions 六项 action_id 有序集合精确匹配。清单顺序禁止个性化排序——排序一旦随客户变化，它就成了推荐',
+      cap: '<b>图 1</b> · 固定回答体系最大的隐性失败源是<b>客户不知道能问什么</b>：左边那段"请您直接描述问题"把难题推回给客户，右边把六件能一键办的事直接摆出来，并诚实列出做不到的三件。' +
+        '这张卡同时解决两件事——<span style="color:var(--blue)">告知能做什么</span>与<span style="color:var(--accent)">管理预期</span>，而全部文本都是定版的。'
+    },
+
+    /* 02 ─────────────────────────── 旅程进度卡 */
+    {
+      bt: 'P1', short: '进度卡', cid: 'CARD-PROGRESS', tier: 'A1',
+      name: '旅程进度卡', role: '我到哪了 / 为什么还没放款',
+      ask: '我的申请提交了三天了，<b>怎么还没放款？</b>',
+      can: '<b>一键提交工单</b>（申请编号与失败记录自动带入，零输入）/ 查看更新指引 / 转人工',
+      main: '一键提交工单 · 免填写',
+      meta: ['最高频问题族', '主动作零输入', 'slots 已知 → 不再问客户'],
+      basis: '进度类问题占咨询量首位（待埋点确认）',
+      cost: '中',
+      plain:
+        '<div class="msg me"><span class="wh">客户</span>我的申请提交了三天了，怎么还没放款？</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · QA-0142</span>您的申请目前处于「还款卡验证」环节，需完成该环节后依次进行签署电子合同、提交放款、合同激活。请您先完成还款卡验证，验证成功后系统将自动推进后续流程。如需协助可回复「人工」。</div>' +
+        '<div class="msg sys">—— 没说卡在哪、更没说客户此刻能做什么 ——</div>',
+      card: function (st) {
+        var body =
+          '<div class="lbl">' + APPNO + '</div>' +
+          rail(CUR) +
+          '<div class="srow"><span><span class="n">已完成</span>' + CUR + ' / ' + STAGES.length + ' 站</span><span class="v">第 ' + (CUR + 1) + ' 站进行中</span></div>' +
+          '<div class="srow hot"><span><span class="n">④</span>' + STAGES[CUR] + '</span><span class="v">未通过 · 第 3 次</span></div>' +
+          '<div class="blk">卡点：<b>银行预留手机号校验未通过</b><s>BANK_PHONE_MISMATCH</s></div>' +
+          '<div class="srow"><span><span class="n">⑤</span>' + STAGES[CUR + 1] + '</span><span class="v">待进入</span></div>' +
+          '<div class="quo">完成还款卡验证后，系统将自动推进后续流程。</div><div class="qid">QA-0142</div>';
+        if (st.done) {
+          return K({
+            id: 'CARD-PROGRESS v1', title: '申请进度', kind: 'done-t', body: body,
+            foot: DONE('工单已提交，无需填写', '单号 <b>WO-20260728-0413</b> · ' + woName('WO-01') +
+              '<br>后台将核验银行预留信息，<b>' + SLA + ' 小时</b>内以短信通知你 · 幂等键 ' + APPNO.slice(-4) + ':WO-01',
+              '撤销工单（2 分钟内可撤销）')
+          });
+        }
+        return K({
+          id: 'CARD-PROGRESS v1', title: '申请进度', body: body,
+          foot: DO(3,
+            BP('一键提交工单', '已带入申请编号与失败记录 · 无需填写 · ' + SLA + ' 小时内反馈', 'data-go="wo"'),
+            BS('查看预留手机号更新指引') + BS('转人工 · 当前等待约 2 分钟', '', true))
+        });
+      },
+      wire: function (r, st, paint) {
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.done = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.done = false; st._focus = '[data-go]'; paint(); });
+      },
+      bd: {
+        f: ['application_no（尾号掩码）', 'stage_index = 3 · stages_done = 3', 'block_code = BANK_PHONE_MISMATCH', 'fail_count = 3'],
+        t: ['QA-0142 · 逐字取自冻结知识库', '仅保留一句结论性文本', '流程复述由进度轨承担'],
+        a: ['CREATE_WO_01 · A1 · primary · 可撤销', 'OPEN_GUIDE · A2', 'HUMAN_HANDOFF · A4'],
+        d: ['主动作零输入：编号/失败次数/卡点码 slots 已有', '撤销窗口 2 分钟 → 满足"可撤回"才给一键', '幂等键 = 申请号 + 工单场景码']
+      },
+      score: 'CARD-PROGRESS@v1 + QA-0142 + slots{stage_index:3, stages_done:3, block_code:"BANK_PHONE_MISMATCH"} 四者精确匹配；再加动作断言：触发 CREATE_WO_01 后工单状态机到 WO_CREATED，且同键重复触发只产生一张工单',
+      cap: '<b>图 2</b> · 左边是流程复述，右边是位置感 + 一颗零输入的主按钮。<span style="color:var(--blue)">蓝点</span>为已完成站、<span style="color:var(--accent)">红圈</span>为当前卡点站。' +
+        '按钮之所以能做到"无需填写"，是因为申请编号、失败次数、卡点码全在 slots 里——<b>凡是系统已知的字段，就不该再问客户一遍</b>。点一下即变完成态并给出撤销窗口。'
+    },
+
+    /* 03 ─────────────────────────── 澄清芯片 */
+    {
+      bt: 'P1', short: '澄清芯片', cid: 'CARD-CLARIFY', tier: 'A1',
+      name: '澄清芯片', role: '置信度不够时不要赌',
+      ask: '那我的申请会不会过期作废啊？<b>我利率是活动价锁定的。</b>',
+      can: '三个候选问题任选其一（点击即确定路由）→ 答案卡自带<b>一键设置到期提醒</b>',
+      main: '选定问题 → 一键设提醒',
+      meta: ['取自回放剧场真实翻车轮', '直接压 P0 硬门', '成本最低'],
+      basis: '回放剧场 S001 第 8 轮：错路由 + 强答',
+      cost: '低',
+      plain:
+        '<div class="msg me"><span class="wh">客户</span>那我的申请会不会过期作废啊？我利率是活动价锁定的。</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · 识别为「还款查询」</span>您的申请额度记录是保留的，请放心。</div>' +
+        '<div class="msg me"><span class="wh">客户 · 情绪 −2</span>我问的是活动利率！客服能不能看懂我说什么？</div>' +
+        '<div class="msg sys">—— 错路由 + 强答，命中 P0 硬门（高风险意图错路由率须为 0%）——</div>',
+      state: { pick: -1, set: false },
+      card: function (st) {
+        var O = [
           { q: '活动利率能锁定多久？', id: 'QA-0207', a: '活动利率自申请提交起 7 天内有效，期间完成签约即按活动利率执行。' },
           { q: '申请单多久会失效？', id: 'QA-0143', a: '申请单自提交起 30 天内有效，超期后需重新提交申请。' },
           { q: '额度会不会被取消？', id: 'QA-0311', a: '申请有效期内额度记录保留，不因流程停留而取消。' }
         ];
         if (st.pick < 0) {
-          var s = '<div class="cb"><div class="cq">您这句话可能对应下面几个问题，请选择一个：</div><div class="chips">';
-          for (var i = 0; i < opts.length; i++) {
-            s += '<button class="a" type="button" data-p="' + i + '">' + opts[i].q + '</button>';
-          }
-          s += '<button class="a ghost" type="button" data-p="9">以上都不是 · 转人工</button>';
-          return card(s + '</div><div class="hint">选择即确定路由 · 不做语义猜测</div></div>', 'CARD-CLARIFY @v1', '需要确认您的问题', 'k-ai');
-        }
-        if (st.pick === 9) {
-          return card('<div class="cb"><div class="quo">已为您转接专员，当前等待约 2 分钟。本次对话要点已随单带过，无需重复说明。</div><div class="cs">QA-FB-01 · 转人工话术</div></div>' +
-            '<div class="acts"><button class="a ghost" type="button" data-p="-1">← 返回重选</button></div>', 'CARD-CLARIFY @v1', '转人工', 'k-ai');
-        }
-        var o = opts[st.pick];
-        return card('<div class="cb"><div class="cq">' + o.q + '</div><div class="quo">' + o.a + '</div><div class="cs">' + o.id + ' · 逐字定版答案</div></div>' +
-          '<div class="acts"><button class="a ghost" type="button" data-p="-1">← 我问的是别的</button><button class="a" type="button">转人工</button></div>',
-          'CARD-CLARIFY @v1', '已确认问题', 'k-ai');
-      },
-      wire: function (root, st, paint) {
-        var bs = root.querySelectorAll('[data-p]');
-        for (var i = 0; i < bs.length; i++) {
-          bs[i].addEventListener('click', function (e) {
-            st.pick = parseInt(e.currentTarget.getAttribute('data-p'), 10);
-            st._focus = st.pick < 0 ? '[data-p="0"]' : '[data-p="-1"]';
-            paint();
+          var s = '<div class="chips">';
+          for (var i = 0; i < O.length; i++) s += '<button class="chip" type="button" data-p="' + i + '">' + O[i].q + '<em>›</em></button>';
+          s += '<button class="chip" type="button" data-p="9" style="color:#6e6e73">以上都不是 · 转人工<em>›</em></button></div>';
+          return K({
+            id: 'CARD-CLARIFY v1', title: '先确认你的问题',
+            body: '<div class="q">你想问的是哪一个？</div><div class="hint">选择即确定路由，不做语义猜测。</div>',
+            foot: DO(4, s, '', '选一个，我直接给确定答案')
           });
         }
+        if (st.pick === 9) {
+          return K({
+            id: 'CARD-CLARIFY v1', title: '转接专员', body: '<div class="quo">已为你转接专员，本次对话要点已随单带过，无需重复说明。</div><div class="qid">QA-FB-01</div>',
+            foot: DONE('已转接 · 排队第 2 位', '预计等待 <b>1 分 40 秒</b> · 专员已看到你的对话要点', '返回重选')
+          });
+        }
+        var o = O[st.pick];
+        return K({
+          id: 'CARD-CLARIFY v1', title: o.q,
+          body: '<div class="quo">' + o.a + '</div><div class="qid">' + o.id + ' · 逐字定版答案</div>',
+          foot: st.set
+            ? DONE('提醒已设置', '到期前 <b>24 小时</b>短信提醒到 ' + PHONE + '<br>动作 SET_REMINDER · 免费 · 可随时关闭', '关闭提醒')
+            : DO(3, BP('一键设置到期提醒', '到期前 24 小时短信提醒 · 免费', 'data-set="1"'),
+              BS('我问的是别的', 'data-p="-1"', true) + BS('转人工', 'data-p="9"', true))
+        });
+      },
+      wire: function (r, st, paint) {
+        r.querySelectorAll('[data-p]').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            st.pick = parseInt(e.currentTarget.getAttribute('data-p'), 10); st.set = false;
+            st._focus = st.pick < 0 ? '[data-p="0"]' : '[data-set]'; paint();
+          });
+        });
+        var s = r.querySelector('[data-set]');
+        if (s) s.addEventListener('click', function () { st.set = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { if (st.set) { st.set = false; st._focus = '[data-set]'; } else { st.pick = -1; st._focus = '[data-p="0"]'; } paint(); });
       },
       bd: {
-        f: [],
-        t: ['候选集 = {QA-0207, QA-0143, QA-0311}', '三条均为已批准 qa_id', '被选中项逐字输出，未选中项不出现'],
-        a: ['QA × 3（客户点选决定）', 'HUMAN_HANDOFF']
+        f: ['rate_lock_expire_at（设提醒时读取）'],
+        t: ['候选集 = {QA-0207, QA-0143, QA-0311}', '三条均为已批准 qa_id', '被选中项逐字输出'],
+        a: ['3 × QA 路由（客户点选）· A1', 'SET_REMINDER · A1 · primary · 可关闭', 'HUMAN_HANDOFF · A4'],
+        d: ['NLU 从"判定者"降为"召回者"', '召回错客户能看见并纠正，判定错客户只见一个错答案', '答案卡不空手：确认问题后立刻给一键动作']
       },
-      score: '候选集为有序枚举 → 期望值 = 该 case 的 candidate_set；点击后 Actual_Route 恒等于 expected_route。本卡把 NLU 从「判定」降级为「召回」：召回错了客户能看见并纠正，判定错了客户只能看到一个错答案',
-      cap: '<b>图 2</b> · 这一屏对照直接取自回放剧场 S001 的翻车轮。左边是模型赌一个意图并赌错；右边是把三个候选<span style="color:var(--ai)">已批准问题</span>摆出来让客户点。每一次点击都是确定性路由，附带产出的还有免费的标注数据。'
+      score: '候选集为有序枚举 → 期望值 = 该 case 的 candidate_set；点击后 Actual_Route 恒等于 expected_route。SET_REMINDER 另加幂等断言：连点两次只有一条提醒',
+      cap: '<b>图 3</b> · 这一屏直接取自回放剧场 S001 的翻车轮。左边模型赌一个意图并赌错；右边把三个<span style="color:var(--ai)">已批准问题</span>摆出来让客户点。' +
+        '关键改动在后半段：<b>确认问题之后不能只给一段答案就结束</b>——利率有到期日，那就给一颗"一键设提醒"，把答案变成能被执行的事。'
     },
 
-    /* 3 ───────────────────────────────────────────── 分步排查器 */
+    /* 04 ─────────────────────────── 分步排查器 */
     {
-      bt: 'P1', short: '分步排查器', cid: 'CARD-TROUBLESHOOT',
+      bt: 'P1', short: '分步排查器', cid: 'CARD-TROUBLESHOOT', tier: 'A1',
       name: '分步排查器', role: '把一堵墙拆成一屏一问',
       ask: '还款卡验证一直不通过，<b>我试了三次了</b>',
-      meta: ['先只做这一个站点', '转化率 0.52 · 全旅程最低', '每条路径 = 一条可枚举用例'],
-      basis: STAGES[3] + ' → ' + STAGES[4] + ' 转化率 ' + CONV[3].toFixed(2) + '；WO-01+WO-02 占该站工单 44%',
-      facts: '（可选：fail_count）',
+      can: '三步内定位根因 → 终端节点各给一个一键动作（建工单 / 换绑卡 / 转人工，均带排查记录）',
+      main: '按根因给一键动作',
+      meta: ['先只做这一个站点', '转化率 ' + CONV[3].toFixed(2) + ' · 全旅程最低', '每条路径 = 一条可枚举用例'],
+      basis: STAGES[3] + '→' + STAGES[4] + ' 转化率 ' + CONV[3].toFixed(2) + '；WO-01 ' + woPct('WO-01') + ' + WO-02 ' + woPct('WO-02'),
       cost: '中高',
       plain:
-        '<div class="bub me"><span class="wh">客户</span>还款卡验证一直不通过，我试了三次了</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0088</span>还款卡验证失败的常见原因有：1）绑定卡片非本人名下储蓄卡，信用卡及他人名下卡片无法通过验证；2）银行预留手机号与您当前使用的号码不一致，验证短信无法送达；3）卡片未开通线上支付功能或处于止付状态；4）当日验证次数已达上限，请次日再试。请您逐项确认后重新提交验证。</div>' +
-        '<div class="flag"><b>问题</b>四条原因、一百二十字，全部责任交给客户在手机上自己比对。这一站转化率 ' + CONV[3].toFixed(2) + '，是全旅程最低——长文本排查是造成它的原因之一，不是解药。</div>',
-      state: { step: 0, end: null },
+        '<div class="msg me"><span class="wh">客户</span>还款卡验证一直不通过，我试了三次了</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · QA-0088</span>还款卡验证失败的常见原因有：1）绑定卡片非本人名下储蓄卡，信用卡及他人名下卡片无法通过验证；2）银行预留手机号与您当前使用的号码不一致，验证短信无法送达；3）卡片未开通线上支付功能或处于止付状态；4）当日验证次数已达上限，请次日再试。请您逐项确认后重新提交验证。</div>' +
+        '<div class="msg sys">—— 四条原因、一百二十字，排查责任全部转给客户 ——</div>',
+      state: { step: 0, end: null, done: false },
       card: function (st) {
-        var ENDS = {
-          card: { t: '卡片类型不支持', id: 'QA-0091', a: '还款卡须为您本人名下的储蓄卡，信用卡及他人名下卡片无法通过验证。请更换为本人储蓄卡后重新提交。', acts: '<button class="a pri" type="button">更换绑定卡片 →</button>' },
-          phone: { t: '找到原因了', id: 'QA-0093', a: '验证时银行会向卡片预留手机号发送校验短信，号码不一致会导致验证失败。请先在发卡行更新预留手机号，再回到申请继续验证。', acts: '<button class="a pri" type="button">提交工单 · ' + woName('WO-01') + '</button><button class="a" type="button">查看更新指引</button>' },
-          human: { t: '需要专员核验', id: 'QA-FB-02', a: '排查未定位到原因，需由专员为您核验卡片状态。已记录您已尝试 3 次及排查路径，无需重复说明。', acts: '<button class="a pri" type="button">转人工 · 约 2 分钟</button><button class="a" type="button">提交工单</button>' }
+        var E = {
+          card: {
+            t: '卡片类型不支持', id: 'QA-0091',
+            a: '还款卡须为你本人名下的储蓄卡，信用卡及他人名下卡片无法通过验证。',
+            p: BP('一键打开换绑卡片', '直达绑卡页 · 已保留其余申请资料', 'data-fin="1"'),
+            s: BS('查看支持的银行清单') + BS('转人工', '', true), n: 3,
+            dn: ['已打开换绑页', '深链 CHANGE_CARD · 申请资料已保留<br>换绑成功后可直接回到「' + STAGES[CUR] + '」继续']
+          },
+          phone: {
+            t: '找到原因了', id: 'QA-0093',
+            a: '验证时银行会向卡片预留手机号发送校验短信，号码不一致会导致验证失败。需先在发卡行更新预留手机号。',
+            p: BP('一键提交工单 · 后台代查', '已带入排查记录与失败 3 次 · 无需填写 · ' + SLA + ' 小时内反馈', 'data-fin="1"'),
+            s: BS('把更新指引发到我手机') + BS('转人工', '', true), n: 3,
+            dn: ['工单已提交', '单号 <b>WO-20260728-0417</b> · ' + woName('WO-01') + '<br>排查路径已随单带走，专员无需你再复述一遍']
+          },
+          human: {
+            t: '需要专员核验', id: 'QA-FB-02',
+            a: '排查未定位到原因，需由专员核验卡片状态。已记录你已尝试 3 次及本次排查路径。',
+            p: BP('一键转接专员', '带走排查记录 · 无需重述 · 当前等待约 2 分钟', 'data-fin="1"'),
+            s: BS('改为提交工单，稍后再联系我', '', true), n: 2,
+            dn: ['已转接 · 排队第 2 位', '预计等待 <b>1 分 40 秒</b><br>专员已看到：3 次失败 + 排查走到第 3 步']
+          }
         };
         function steps(n) {
           var s = '<div class="steps">';
           for (var i = 0; i < 3; i++) s += '<i class="' + (i < n ? 'ok' : (i === n ? 'on' : '')) + '">' + (i + 1) + '</i>';
-          return s + '<span style="margin-left:4px">排查第 ' + Math.min(n + 1, 3) + ' / 3 步</span></div>';
+          return s + '<span>' + Math.min(n + 1, 3) + ' / 3</span></div>';
         }
         if (st.end) {
-          var e = ENDS[st.end];
-          return card('<div class="cb"><div class="cq">' + e.t + '</div><div class="quo">' + e.a + '</div><div class="cs">' + e.id + ' · 逐字定版答案</div></div>' +
-            '<div class="acts stack">' + e.acts + '<button class="a ghost" type="button" data-back="1">← 重新排查</button></div>',
-            'CARD-TROUBLESHOOT @v1', '排查结果', st.end === 'human' ? 'k-warn' : 'k-ai');
-        }
-        var Q = [
-          { q: '这张卡是您<b>本人名下的储蓄卡</b>吗？', o: [['是，本人储蓄卡', 'next'], ['是信用卡', 'end:card'], ['是他人名下的卡', 'end:card']] },
-          { q: '这张卡在银行<b>预留的手机号</b>，还是您现在用的号码吗？', o: [['是，一直没换', 'next'], ['不是，我换过号', 'end:phone'], ['不确定', 'end:phone']] },
-          { q: '这张卡是否<b>开通了线上支付</b>、且未处于止付状态？', o: [['已开通，状态正常', 'end:human'], ['不确定 / 可能没开', 'end:human']] }
-        ];
-        var cq = Q[st.step], s = '<div class="cb">' + steps(st.step) + '<div class="cq">' + cq.q + '</div><div class="chips">';
-        for (var i = 0; i < cq.o.length; i++) s += '<button class="a" type="button" data-go="' + cq.o[i][1] + '">' + cq.o[i][0] + '</button>';
-        s += '</div>' + (st.step ? '' : '<div class="hint">一次只问一件事 · 三步内给出根因</div>') + '</div>';
-        s += st.step ? '<div class="acts"><button class="a ghost" type="button" data-back="1">← 上一步</button></div>' : '';
-        return card(s, 'CARD-TROUBLESHOOT @v1', '还款卡验证排查', 'k-ai');
-      },
-      wire: function (root, st, paint) {
-        var gs = root.querySelectorAll('[data-go]');
-        for (var i = 0; i < gs.length; i++) {
-          gs[i].addEventListener('click', function (e) {
-            var v = e.currentTarget.getAttribute('data-go');
-            if (v === 'next') { st.step = Math.min(2, st.step + 1); } else { st.end = v.split(':')[1]; }
-            st._focus = '[data-go],[data-back]'; paint();
+          var e = E[st.end];
+          return K({
+            id: 'CARD-TROUBLESHOOT v1', title: e.t, kind: st.done ? 'done-t' : (st.end === 'human' ? 'warn' : ''),
+            body: '<div class="quo">' + e.a + '</div><div class="qid">' + e.id + ' · 逐字定版答案</div>',
+            foot: st.done ? DONE(e.dn[0], e.dn[1], '重新排查') : DO(e.n, e.p, e.s + BS('← 重新排查', 'data-back="1"', true))
           });
         }
-        var b = root.querySelector('[data-back]');
-        if (b) b.addEventListener('click', function () {
-          if (st.end) { st.end = null; } else { st.step = Math.max(0, st.step - 1); }
-          st._focus = '[data-go]'; paint();
+        var Q = [
+          { q: '这张卡是你<b>本人名下的储蓄卡</b>吗？', o: [['是，本人储蓄卡', 'next'], ['是信用卡', 'end:card'], ['是他人名下的卡', 'end:card']] },
+          { q: '这张卡在银行<b>预留的手机号</b>，还是你现在用的号码吗？', o: [['是，一直没换', 'next'], ['不是，我换过号', 'end:phone'], ['不确定', 'end:phone']] },
+          { q: '这张卡是否<b>开通了线上支付</b>、且未止付？', o: [['已开通，状态正常', 'end:human'], ['不确定 / 可能没开', 'end:human']] }
+        ];
+        var q = Q[st.step], s = '<div class="chips">';
+        for (var i = 0; i < q.o.length; i++) s += '<button class="chip" type="button" data-go="' + q.o[i][1] + '">' + q.o[i][0] + '<em>›</em></button>';
+        s += '</div>' + (st.step ? BS('← 上一步', 'data-back="1"', true) : '');
+        return K({
+          id: 'CARD-TROUBLESHOOT v1', title: '还款卡验证排查',
+          body: steps(st.step) + '<div class="q">' + q.q + '</div>' +
+            (st.step ? '' : '<div class="hint">一次只问一件事，三步内给出根因与一键动作。</div>'),
+          foot: DO(q.o.length, s, '', '选一个')
+        });
+      },
+      wire: function (r, st, paint) {
+        r.querySelectorAll('[data-go]').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            var v = e.currentTarget.getAttribute('data-go');
+            if (v === 'next') st.step = Math.min(2, st.step + 1); else st.end = v.split(':')[1];
+            st._focus = st.end ? '[data-fin]' : '[data-go]'; paint();
+          });
+        });
+        var f = r.querySelector('[data-fin]');
+        if (f) f.addEventListener('click', function () { st.done = true; st._focus = '[data-undo]'; paint(); });
+        r.querySelectorAll('[data-back],[data-undo]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (st.done) { st.done = false; st.end = null; st.step = 0; }
+            else if (st.end) st.end = null;
+            else st.step = Math.max(0, st.step - 1);
+            st._focus = '[data-go]'; paint();
+          });
         });
       },
       bd: {
-        f: [],
-        t: ['终端节点各绑一个已批准 qa_id', 'QA-0091 · 卡片类型不支持', 'QA-0093 · 预留手机号不一致', 'QA-FB-02 · 排查未定位兜底'],
-        a: ['WORKORDER : WO-01 / WO-02', 'CHANGE_CARD（自助跳转）', 'HUMAN_HANDOFF']
+        f: ['fail_count = 3（随动作带走）', 'troubleshoot_path（排查路径，转接时带走）'],
+        t: ['终端节点各绑一个已批准 qa_id', 'QA-0091 卡片类型 · QA-0093 预留手机号', 'QA-FB-02 未定位兜底'],
+        a: ['CHANGE_CARD · A2', 'CREATE_WO_01 · A1 · 零输入', 'SEND_GUIDE_SMS · A1', 'HUMAN_HANDOFF · A4 · 带排查记录'],
+        d: ['每个终端节点必须配一个主动作，不许"排查完就结束"', '排查路径随动作带走 → 转人工不用重述', '排查树 N 个终端 = N 条冻结用例']
       },
-      score: '排查树有 N 个终端节点 → 冻结用例集就是这 N 条路径的逐条断言（路径序列 + 终端 qa_id）。分支树本身是预先审批的业务物料，比一段一百二十字的长文本更容易过审，也更容易回归',
-      cap: '<b>图 3</b> · 左边把四条原因一次倒给客户；右边一屏一问，三步内落到根因，终端节点直接接自助路径或工单。<span style="color:var(--accent)">这是第一批里唯一"贵"的组件</span>，所以只做还款卡验证一个站点——它是全旅程摩擦最大的一站，做完再看要不要复制到人脸识别与签约验证码。'
+      score: '排查树 N 个终端 → 冻结用例 = N 条路径断言（路径序列 + 终端 qa_id + 该节点 primary action_id）。分支树与按钮文案同为预先审批物料，比一段一百二十字长文本更容易过审与回归',
+      cap: '<b>图 4</b> · 左边把四条原因一次倒给客户；右边一屏一问、三步落到根因，<b>每个终端节点都必须配一个一键动作</b>——排查完不给动作，等于把客户送到路口就走了。' +
+        '<span style="color:var(--accent)">这是第一批里唯一"贵"的组件</span>，所以只做还款卡验证一个站点。'
     },
 
-    /* 4 ───────────────────────────────────────────── 兜底三段卡 */
+    /* 05 ─────────────────────────── 兜底三段卡 */
     {
-      bt: 'P1', short: '兜底三段卡', cid: 'CARD-FALLBACK',
-      name: '兜底三段卡', role: '让"不能回答"变得体面',
+      bt: 'P1', short: '兜底卡', cid: 'CARD-FALLBACK', tier: 'A4',
+      name: '兜底四段卡', role: '让"不能回答"变得体面',
       ask: '我工资卡换了，<b>能不能改成从另一张卡扣款？</b>',
+      can: '<b>一键转接专员</b>（问题要点已带走，不用重述）/ 提交工单稍后回电 / 明确营业时间',
+      main: '一键转接 · 带走要点',
       meta: ['最大的体验杠杆', '兜底率是给定的，形状不是', '零新增审批物料'],
       basis: '监管约束下长尾与产品规则缺口必然走兜底',
-      facts: 'stage_index · queue_wait · service_hours',
       cost: '低',
       plain:
-        '<div class="bub me"><span class="wh">客户</span>我工资卡换了，能不能改成从另一张卡扣款？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · 兜底</span>很抱歉，我暂时无法回答您的问题。您可以联系人工客服。</div>' +
-        '<div class="flag"><b>体验灾难</b>客户拿到的是一次拒绝，且没有任何去处：人工在哪、要等多久、现在开不开门、要不要重新说一遍情况，全都不知道。监管不允许生成，这类回复的占比是<b>给定的</b>——它恰恰是最该被改造的一块，而不是最该被忽略的一块。</div>',
-      card: function () {
-        return card(
-          '<div class="cb">' +
-            '<div class="cs">状态 · 系统事实字段</div>' +
-            rail(CUR) +
-            '<div class="stg"><span class="sl"><span class="n">当前</span>第 ' + (CUR + 1) + ' 站 ' + STAGES[CUR] + '</span><span class="sv">未签约</span></div>' +
-            '<div class="cs" style="border-top:1px dotted var(--hairline);padding-top:9px">答案 · 定版兜底话术 QA-FB-03</div>' +
-            '<div class="quo">该问题涉及您的具体签约状态，需由专员核验后处理。已为您记录问题要点，转接后无需重复说明。</div>' +
-          '</div>' +
-          '<div class="acts stack">' +
-            '<button class="a pri" type="button">提交工单 · ' + WO.slaHours + " 小时内反馈</button>" +
-            '<button class="a" type="button">转人工 · 当前等待约 2 分钟</button>' +
-            '<span class="hint">人工在线 09:00–21:00 · 现在可转接</span>' +
-          '</div>',
-          'CARD-FALLBACK @v1', '需要人工处理', 'k-warn');
-      },
-      bd: {
-        f: ['stage_index = 3', 'contract_signed = false', 'queue_wait = 2min', 'service_hours = 09:00–21:00'],
-        t: ['QA-FB-03 · 批准兜底话术，逐字', '不新增、不改写任何产品规则', '"已记录要点"是工单事实，非承诺'],
-        a: ['WORKORDER（通用变更类）', 'HUMAN_HANDOFF']
-      },
-      score: 'CARD-FALLBACK@v1 + route=BUSINESS_FALLBACK + QA-FB-03 精确匹配。注意：兜底级别错（WRONG_FALLBACK_TIER）与兜底话术不符（FALLBACK_TEXT_MISMATCH）两类失败在卡片化后仍按原口径判，卡片不改变兜底分级规则',
-      cap: '<b>图 4</b> · 三段式在兜底场景收益最大：<span style="color:var(--blue)">状态区</span>告诉客户他在哪、系统认得他；答案区仍是逐字定版话术；<span style="color:var(--ai)">动作区</span>给出等待时长与营业时间。同一句"我答不了"，一边是拒绝，一边是路径。'
-    },
-
-    /* 5 ───────────────────────────────────────────── 时限倒计时卡 */
-    {
-      bt: 'P2', short: '时限倒计时', cid: 'CARD-DEADLINE',
-      name: '时限倒计时卡', role: '时限是焦虑源，也是转化杠杆',
-      ask: '活动利率<b>还能保留多久？</b>申请会不会过期？',
-      meta: ['S001 情绪跌到 −2 的直接诱因', '只读规则写死的时限', '禁止显示预计放款时间'],
-      basis: '回放剧场 S001：双时限说清后情绪回正',
-      facts: 'rate_lock_expire_at · application_expire_at',
-      cost: '低',
-      plain:
-        '<div class="bub me"><span class="wh">客户</span>活动利率还能保留多久？申请会不会过期？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0207 / QA-0143</span>您锁定的活动利率自申请提交起 7 天内有效，只要在有效期内完成还款卡验证，利率保持不变；申请单自提交起 30 天内有效。</div>' +
-        '<div class="flag"><b>问题</b>回复是对的，但要客户自己去算"提交那天是几号、7 天后是哪天、今天还剩几天"。时限焦虑不是靠句子解决的——S001 里客户情绪正是在这一点上跌到 −2。</div>',
-      live: true,
-      card: function () {
-        return card(
-          '<div class="cb">' +
-            '<div class="meter hot">' +
-              '<div class="mt"><span>活动利率锁定</span><span class="mv">剩 ' + left(RATE_END) + '</span></div>' +
-              '<div class="bar2"><span style="width:' + pct(RATE_END, 7 * 86400e3).toFixed(1) + '%"></span></div>' +
-              '<div class="hint">规则：自申请提交起 7 天 · 有效期内完成签约即按活动利率执行</div>' +
-            '</div>' +
-            '<div class="meter">' +
-              '<div class="mt"><span>申请单有效期</span><span class="mv">剩 ' + left(APP_END) + '</span></div>' +
-              '<div class="bar2"><span style="width:' + pct(APP_END, 30 * 86400e3).toFixed(1) + '%"></span></div>' +
-              '<div class="hint">规则：自申请提交起 30 天 · 超期需重新提交</div>' +
-            '</div>' +
-            '<div class="quo">两个时限相互独立：活动利率先到期，申请单仍然有效。</div>' +
-          '</div>' +
-          '<div class="acts"><button class="a pri" type="button">继续完成验证 →</button><button class="a ghost" type="button">加入日历提醒</button></div>',
-          'CARD-DEADLINE @v1', '您的两个时限');
-      },
-      bd: {
-        f: ['rate_lock_expire_at（合同/活动规则写死）', 'application_expire_at（同上）', 'server_now（服务端时间，不取客户端）'],
-        t: ['QA-0207 + QA-0143 · 逐字', '规则说明句作为 hint 随模板定版', '不出现任何"预计""大约"'],
-        a: ['RESUME_STAGE', 'ADD_REMINDER（本地日历，不回传）']
-      },
-      score: 'CARD-DEADLINE@v1 + {QA-0207, QA-0143} + slots 两个到期时间戳。判分比对时间戳而非渲染出的"剩 3 天 4 小时"文案——倒计时是渲染层的纯函数，不进精确匹配',
-      cap: '<b>图 5</b> · <span style="color:var(--accent)">红色计时条</span>是紧的那一个，蓝色是宽松的那一个——一页只强调一件事。红线：倒计时只允许显示规则写死的时限，<b>绝不能出现"预计 2 天内放款"</b>，那是模型在预测。（本页倒计时基于打开时间演算，仅为演示）'
-    },
-
-    /* 6 ───────────────────────────────────────────── 工单进度卡 */
-    {
-      bt: 'P2', short: '工单进度', cid: 'CARD-TICKET',
-      name: '工单进度卡', role: '砍掉"我工单怎么样了"的重复来访',
-      ask: '我昨天提的工单<b>处理好了吗？</b>',
-      meta: ['WO-01 占该站工单 30%', 'SLA ' + WO.slaHours + ' 小时', '含"需要你配合"字段'],
-      basis: 'spine.workorders · WO-01 权重 0.30',
-      facts: 'wo_id · wo_status · sla_deadline · pending_action',
-      cost: '中',
-      plain:
-        '<div class="bub me"><span class="wh">客户</span>我昨天提的工单处理好了吗？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0180</span>您的工单正在处理中，我们将在 ' + WO.slaHours + ' 小时内为您反馈，请您留意通知。</div>' +
-        '<div class="flag"><b>问题</b>"处理中"三个字回答不了客户真正的问题：还剩多久、卡在谁那里、我要不要做什么。于是客户明天还会再问一次——这类重复来访是纯浪费。</div>',
-      live: true,
-      card: function () {
-        return card(
-          '<div class="cb">' +
-            '<div class="cs">WO-01 · ' + woName('WO-01') + ' · 昨日 18:20 提交</div>' +
-            '<div class="tl">' +
-              '<div class="r ok"><span class="mk"><span class="p"></span><span class="v"></span></span><span class="tx">已受理<s>昨日 18:20 · 系统自动建单</s></span></div>' +
-              '<div class="r now"><span class="mk"><span class="p"></span><span class="v"></span></span><span class="tx">处理中 · 等待您更新预留手机号<s>SLA 剩 ' + left(SLA_END) + '</s></span></div>' +
-              '<div class="r"><span class="mk"><span class="p"></span><span class="v"></span></span><span class="tx">专员反馈<s>更新后自动继续</s></span></div>' +
-            '</div>' +
-            '<div class="quo">需要您配合：在发卡行更新银行预留手机号后，回本会话回复「已更新」，专员将立即继续处理。</div>' +
-          '</div>' +
-          '<div class="acts"><button class="a pri" type="button">我已更新</button><button class="a" type="button">查看更新指引</button><button class="a ghost" type="button">催办</button></div>',
-          'CARD-TICKET @v1', '工单进度');
-      },
-      bd: {
-        f: ['wo_id = WO-01', 'wo_scenario = ' + woName('WO-01'), 'wo_status = IN_PROGRESS', 'sla_deadline（受理时间 + ' + WO.slaHours + 'h）', 'pending_action = UPDATE_BANK_PHONE'],
-        t: ['QA-0180 · 工单查询定版答案', '"需要您配合"句随 pending_action 枚举定版', '每个 pending_action 码对应一句已审文本'],
-        a: ['CONFIRM_ACTION_DONE', 'OPEN_GUIDE', 'ESCALATE（催办）']
-      },
-      score: 'CARD-TICKET@v1 + QA-0180 + slots{wo_status, pending_action}。"需要您配合"文案不是生成的：pending_action 是枚举码，每个码映射一句已审文本，判分比对码 + 文案两层',
-      cap: '<b>图 6</b> · 客户问"好了吗"，真实诉求是三件事：<span style="color:var(--blue)">进度</span>、剩余时间、我要不要动手。时间轴 + SLA 倒计时 + `pending_action` 一次答完，把一次预期中的重复来访直接消掉。'
-    },
-
-    /* 7 ───────────────────────────────────────────── 标注截图指引 */
-    {
-      bt: 'P2', short: '截图指引', cid: 'CARD-GUIDE',
-      name: '标注截图指引', role: '"去哪里点"这类问题的唯一正解',
-      ask: '手机号改完之后，<b>我在哪里继续操作？</b>',
-      meta: ['纯文字表达损失最大的一类', '静态素材审一次用一年', '不读任何客户数据'],
-      basis: '路径指引类问题在续办环节高频（待埋点）',
-      facts: '（不读任何客户数据）',
-      cost: '低',
-      plain:
-        '<div class="bub me"><span class="wh">客户</span>手机号改完之后，我在哪里继续操作？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0155</span>请打开 App 首页，进入「我的申请」，点击进行中的这笔申请，即可从「还款卡验证」环节继续，此前填写的资料均已保留。</div>' +
-        '<div class="flag"><b>问题</b>文字对界面的描述永远有损：客户要在脑子里把"首页→我的申请→进行中那笔"翻译成屏幕上的具体位置。这是纯文字回复损失最惨的一类问题，也是最容易用一张静态图彻底解决的一类。</div>',
-      card: function () {
-        return card(
-          '<div class="cb">' +
-            '<svg class="mock" viewBox="0 0 300 168" role="img" aria-label="App 首页示意图：我的申请入口位于首页第二个卡片位，红色描边标注处即为入口">' +
-              '<defs><pattern id="dg7" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(36,39,46,0.055)"/></pattern></defs>' +
-              '<rect x="0" y="0" width="300" height="168" fill="url(#dg7)"/>' +
-              '<rect x="8" y="8" width="132" height="152" rx="7" fill="#fff" stroke="#24272e" stroke-width="1.2"/>' +
-              '<text x="18" y="24" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#8b8574" letter-spacing="0.5">APP 首页</text>' +
-              '<rect x="18" y="31" width="112" height="26" rx="2" fill="#fbf8ef" stroke="#d9d2bf"/>' +
-              '<text x="24" y="47" font-family="Georgia,serif" font-size="8.5" fill="#565a63">额度总览</text>' +
-              '<rect x="18" y="63" width="112" height="26" rx="2" fill="#fff" stroke="#b5502f" stroke-width="1.8"/>' +
-              '<text x="24" y="79" font-family="Georgia,serif" font-size="8.5" fill="#24272e" font-weight="bold">我的申请</text>' +
-              '<circle cx="122" cy="76" r="3.2" fill="#b5502f"/>' +
-              '<rect x="18" y="95" width="112" height="26" rx="2" fill="#fbf8ef" stroke="#d9d2bf"/>' +
-              '<text x="24" y="111" font-family="Georgia,serif" font-size="8.5" fill="#565a63">还款管理</text>' +
-              '<rect x="18" y="127" width="112" height="26" rx="2" fill="#fbf8ef" stroke="#d9d2bf"/>' +
-              '<text x="24" y="143" font-family="Georgia,serif" font-size="8.5" fill="#565a63">帮助中心</text>' +
-              '<path d="M130 76 L176 60" stroke="#24272e" stroke-width="0.8" fill="none"/>' +
-              '<circle cx="130" cy="76" r="1.6" fill="#24272e"/>' +
-              '<rect x="176" y="44" width="116" height="32" rx="2" fill="#fffef9" stroke="#24272e"/>' +
-              '<text x="184" y="58" font-family="Georgia,serif" font-size="9" fill="#24272e" font-weight="bold">① 点「我的申请」</text>' +
-              '<text x="184" y="69" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#565a63">首页第二个入口</text>' +
-              '<rect x="176" y="88" width="116" height="30" rx="2" fill="#fffef9" stroke="#d9d2bf"/>' +
-              '<text x="184" y="101" font-family="Georgia,serif" font-size="9" fill="#24272e">② 选进行中那笔</text>' +
-              '<text x="184" y="112" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#565a63">标「还款卡验证」</text>' +
-              '<rect x="176" y="124" width="116" height="30" rx="2" fill="#fffef9" stroke="#d9d2bf"/>' +
-              '<text x="184" y="137" font-family="Georgia,serif" font-size="9" fill="#24272e">③ 点「继续验证」</text>' +
-              '<text x="184" y="148" font-family="ui-monospace,Menlo,monospace" font-size="7" fill="#565a63">资料已保留</text>' +
-            '</svg>' +
-            '<div class="quo">此前填写的资料均已保留，从「' + STAGES[CUR] + '」继续即可。</div>' +
-            '<div class="cs">QA-0155 · 逐字定版答案 · 图为 v1 静态素材</div>' +
-          '</div>' +
-          '<div class="acts"><button class="a pri" type="button">直接打开我的申请 →</button></div>',
-          'CARD-GUIDE @v1', '三步继续办理');
-      },
-      bd: {
-        f: [],
-        t: ['QA-0155 · 逐字', '三步文案随图一起定版', '图与文案同一个 card_version'],
-        a: ['DEEPLINK : MY_APPLICATIONS']
-      },
-      score: 'CARD-GUIDE@v1 + QA-0155，无 slots。静态素材类卡片的判分重点在 card_version：App 改版后素材过期而 card_version 未升，是这类组件唯一的失效模式，需要在回归库里放一条素材时效断言',
-      cap: '<b>图 7</b> · <span style="color:var(--accent)">红色描边</span>标出入口位置，细引线连到白底注释框——干净的描边与引线，不用手绘圈注。这类素材审一次能用一整年，唯一的维护点是 App 改版时同步升 `card_version`。'
-    },
-
-    /* 8 ───────────────────────────────────────────── 结构化表单卡 */
-    {
-      bt: 'P2', short: '表单卡', cid: 'CARD-FORM',
-      name: '结构化表单卡', role: '把脱敏做在前端，而不是日志侧',
-      ask: '那你<b>帮我提交工单</b>吧',
-      meta: ['关掉自由文本收集入口', '字段白名单 3 项', '提高工单一次成功率'],
-      basis: '回放剧场导入口已内置脱敏检测，源头治理更彻底',
-      facts: '（只写入，不回显）',
-      cost: '中',
-      plain:
-        '<div class="bub me"><span class="wh">客户</span>那你帮我提交工单吧</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0186</span>好的，请您提供开卡银行、银行卡号后四位和当前手机号，我为您登记工单。</div>' +
-        '<div class="bub me"><span class="wh">客户</span>工商银行，卡号 6222 0212 3456 7890，身份证 3101…</div>' +
-        '<div class="flag"><b>脱敏风险</b>用自由文本收集敏感信息，客户十有八九会多贴——完整卡号、身份证号一次给全。这时候脱敏责任已经落到日志与存储侧了，而那是最难保证的一层。</div>',
+        '<div class="msg me"><span class="wh">客户</span>我工资卡换了，能不能改成从另一张卡扣款？</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · 兜底</span>很抱歉，我暂时无法回答您的问题。您可以联系人工客服。</div>' +
+        '<div class="msg sys">—— 一次拒绝，且没有任何去处：人工在哪、要等多久、现在开不开门、要不要重说一遍 ——</div>',
       state: { done: false },
       card: function (st) {
-        if (st.done) {
-          return card('<div class="cb"><div class="cq">工单已提交</div>' +
-            '<div class="cs">WO-01 · ' + woName('WO-01') + ' · ' + WO.slaHours + ' 小时内反馈</div>' +
-            '<div class="quo">已记录您的卡片信息与联系方式，专员核验后将在本会话反馈，无需重复说明情况。</div>' +
-            '<div class="hint">存储形态：bank_code=ICBC · card_last4=7890 · phone=138****5678</div></div>' +
-            '<div class="acts"><button class="a ghost" type="button" data-reset="1">← 再看一次表单</button></div>',
-            'CARD-FORM @v1', '提交成功');
-        }
-        return card('<div class="cb">' +
-          '<div class="frm">' +
-            '<label class="f"><span>开卡银行</span><select><option>工商银行</option><option>建设银行</option><option>农业银行</option><option>招商银行</option><option>其他</option></select></label>' +
-            '<label class="f"><span>卡号后四位</span><input type="text" inputmode="numeric" maxlength="4" placeholder="仅需 4 位"></label>' +
-            '<label class="f"><span>当前手机号</span><input type="tel" inputmode="numeric" maxlength="11" placeholder="用于接收处理结果"></label>' +
-          '</div>' +
-          '<div class="hint">只收集这 3 项 · 手机号存储为 138****5678 · 请不要在对话中发送完整卡号或证件号</div>' +
-          '</div>' +
-          '<div class="acts"><button class="a pri" type="button" data-submit="1">提交工单</button><button class="a ghost" type="button">转人工</button></div>',
-          'CARD-FORM @v1', '登记工单 · ' + woName('WO-01'));
+        var body =
+          '<div class="lbl">状态 · 系统事实字段</div>' + rail(CUR) +
+          '<div class="srow"><span><span class="n">当前</span>第 ' + (CUR + 1) + ' 站 ' + STAGES[CUR] + '</span><span class="v">未签约</span></div>' +
+          '<div class="lbl" style="border-top:1px solid #f0f0f2;padding-top:10px">答案 · 定版兜底话术</div>' +
+          '<div class="quo">这个问题涉及你的具体签约状态，需由专员核验后处理。已记录你的问题要点，转接后无需重复说明。</div>' +
+          '<div class="qid">QA-FB-03</div>';
+        return K({
+          id: 'CARD-FALLBACK v1', title: '需要专员处理', kind: st.done ? 'done-t' : 'warn', body: body,
+          foot: st.done
+            ? DONE('已转接 · 排队第 2 位', '预计等待 <b>1 分 40 秒</b> · 专员已看到你的问题要点<br>动作 HUMAN_HANDOFF · 幂等键已锁定，重复点击不会重复排队', '取消转接')
+            : DO(2, BP('一键转接专员', '问题要点已带走 · 无需重述 · 当前等待约 2 分钟', 'data-go="1"'),
+              BS('提交工单 · ' + SLA + ' 小时内回电我') +
+              '<div class="hint" style="margin-top:8px">人工在线 09:00–21:00 · 现在可转接</div>')
+        });
       },
-      wire: function (root, st, paint) {
-        var s = root.querySelector('[data-submit]');
-        if (s) s.addEventListener('click', function () { st.done = true; st._focus = '[data-reset]'; paint(); });
-        var r = root.querySelector('[data-reset]');
-        if (r) r.addEventListener('click', function () { st.done = false; st._focus = '[data-submit]'; paint(); });
+      wire: function (r, st, paint) {
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.done = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.done = false; st._focus = '[data-go]'; paint(); });
       },
       bd: {
-        f: ['写入字段白名单：bank_code', 'card_last4（4 位，前端截断）', 'phone_masked（中段掩码后入库）'],
-        t: ['QA-0186 · 表单引导语，逐字', '"不要发送完整卡号"提示随模板定版', '提交成功文案为定版模板'],
-        a: ['CREATE_WORKORDER : WO-01', 'HUMAN_HANDOFF']
+        f: ['stage_index = 3 · contract_signed = false', 'queue_wait = 2min · queue_pos = 2', 'service_hours = 09:00–21:00'],
+        t: ['QA-FB-03 · 批准兜底话术，逐字', '不新增、不改写任何产品规则', '"已记录要点"是工单事实，非承诺'],
+        a: ['HUMAN_HANDOFF · A4 · primary · 可取消', 'CREATE_WO_CALLBACK · A1'],
+        d: ['兜底不等于拒绝：状态 + 话术 + 一键去处', '等待时长与营业时间必须显示 → 等待可预期', '要点随转接带走 → 客户不用重说一遍']
       },
-      score: '表单提交是结构化事件，不进 returned_text 文本匹配。判分改为断言三件事：工单创建成功、工单场景码 = WO-01、入库字段集 ⊆ 白名单。多写一个字段即为失败',
-      cap: '<b>图 8</b> · 表单卡的价值不止是"填起来快"：它<span style="color:var(--accent)">关掉了自由文本这个敏感信息入口</span>，把脱敏从日志侧提到前端。字段白名单是硬约束——多收一个字段就是一次失败，而不是一个"待优化"。'
+      score: 'CARD-FALLBACK@v1 + route=BUSINESS_FALLBACK + QA-FB-03 精确匹配。兜底级别错（WRONG_FALLBACK_TIER）与话术不符（FALLBACK_TEXT_MISMATCH）仍按原口径判；另加转接断言：HUMAN_HANDOFF 触发后会话上下文完整落到坐席工作台',
+      cap: '<b>图 5</b> · 四段式在兜底场景收益最大：<span style="color:var(--blue)">状态区</span>让客户知道系统认得他，答案区仍是逐字定版话术，' +
+        '<span style="color:var(--ai)">可做区</span>给出一键转接、排队位次与营业时间。同一句"我答不了"，一边是拒绝，一边是<b>路径</b>。'
     },
 
-    /* 9 ───────────────────────────────────────────── 银行支持表 */
+    /* 06 ─────────────────────────── 时限倒计时 */
     {
-      bt: 'P3', short: '银行支持表', cid: 'CARD-TABLE',
-      name: '可筛选支持表', role: '别把长表格塞进一段文字',
-      ask: '你们<b>支持哪些银行</b>的卡？',
-      meta: ['长列表类问题的通解', '清单来自产品配置表', '排序禁止按"推荐度"'],
-      basis: 'WO-02 银行卡类型不支持 占该站工单 14%',
-      facts: 'supported_banks（产品配置）',
-      cost: '低',
+      bt: 'P2', short: '时限倒计时', cid: 'CARD-DEADLINE', tier: 'A1',
+      name: '时限倒计时卡', role: '时限是焦虑源，也是转化杠杆',
+      ask: '活动利率<b>还能保留多久？</b>申请会不会过期？',
+      can: '<b>一键设置到期提醒</b>（到期前 24 小时短信）/ 一键继续办理',
+      main: '一键设提醒 · 免费',
+      meta: ['S001 情绪跌到 −2 的直接诱因', '只读规则写死的时限', '禁止显示预计放款时间'],
+      basis: '回放剧场 S001：双时限说清后情绪回正',
+      cost: '低', live: true,
       plain:
-        '<div class="bub me"><span class="wh">客户</span>你们支持哪些银行的卡？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0119</span>目前支持工商银行、建设银行、农业银行、中国银行、交通银行、招商银行、浦发银行、中信银行、民生银行、光大银行、兴业银行、平安银行、邮储银行的本人名下储蓄卡。信用卡、他人名下卡片、部分地方性银行卡片暂不支持，具体以验证结果为准。</div>' +
-        '<div class="flag"><b>问题</b>十三个银行名塞进一段话，客户要在里面用眼睛做字符串查找。列表型答案是最典型的"格式错配"——内容没问题，容器错了。</div>',
-      state: { q: '' },
+        '<div class="msg me"><span class="wh">客户</span>活动利率还能保留多久？申请会不会过期？</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · QA-0207 / QA-0143</span>您锁定的活动利率自申请提交起 7 天内有效，只要在有效期内完成还款卡验证，利率保持不变；申请单自提交起 30 天内有效。</div>' +
+        '<div class="msg sys">—— 回答是对的，但要客户自己算"提交那天是几号、今天还剩几天" ——</div>',
+      state: { done: false },
       card: function (st) {
-        var BANKS = [
-          ['工商银行', 1], ['建设银行', 1], ['农业银行', 1], ['中国银行', 1], ['交通银行', 1],
-          ['招商银行', 1], ['浦发银行', 1], ['中信银行', 1], ['民生银行', 1], ['光大银行', 1],
-          ['兴业银行', 1], ['平安银行', 1], ['邮储银行', 1], ['信用卡（任意银行）', 0], ['他人名下卡片', 0]
-        ];
-        var s = '<div class="cb">' +
-          '<label class="f" style="display:flex;flex-direction:column;gap:4px">' +
-            '<span class="cs">输入银行名筛选</span>' +
-            '<input type="text" id="bq" placeholder="如：招商" style="font-family:var(--mono);font-size:12px;padding:7px 9px;border:1px solid var(--hairline);border-radius:2px;width:100%">' +
-          '</label><div class="blist" id="blist">';
-        for (var i = 0; i < BANKS.length; i++) {
-          s += '<div class="b' + (BANKS[i][1] ? '' : ' no') + '" data-n="' + BANKS[i][0] + '"><span>' + BANKS[i][0] + '</span><span class="m">' + (BANKS[i][1] ? '支持' : '不支持') + '</span></div>';
-        }
-        return card(s + '</div><div class="hint">须为本人名下储蓄卡 · 清单以产品配置为准，验证结果为最终判定</div></div>',
-          'CARD-TABLE @v1', '支持的银行卡');
+        var body =
+          '<div class="mtr hot"><div class="t"><span>活动利率锁定</span><span class="v">剩 ' + left(RATE_END) + '</span></div>' +
+          '<div class="b2"><i style="width:' + pctOf(RATE_END, 7 * 86400e3).toFixed(1) + '%"></i></div>' +
+          '<div class="hint">规则：自申请提交起 7 天 · 有效期内完成签约即按活动利率执行</div></div>' +
+          '<div class="mtr"><div class="t"><span>申请单有效期</span><span class="v">剩 ' + left(APP_END) + '</span></div>' +
+          '<div class="b2"><i style="width:' + pctOf(APP_END, 30 * 86400e3).toFixed(1) + '%"></i></div>' +
+          '<div class="hint">规则：自申请提交起 30 天 · 超期需重新提交</div></div>' +
+          '<div class="quo">两个时限相互独立：活动利率先到期，申请单仍然有效。</div><div class="qid">QA-0207 · QA-0143</div>';
+        return K({
+          id: 'CARD-DEADLINE v1', title: '你的两个时限', kind: st.done ? 'done-t' : '', body: body,
+          foot: st.done
+            ? DONE('提醒已设置', '到期前 <b>24 小时</b>短信提醒到 ' + PHONE + '<br>免费 · 可随时关闭 · 不影响信用记录', '关闭提醒')
+            : DO(2, BP('一键设置到期提醒', '到期前 24 小时短信提醒 · 免费 · 不影响信用', 'data-go="1"'),
+              BS('继续完成还款卡验证'))
+        });
       },
-      wire: function (root) {
-        var q = root.querySelector('#bq'), rows = root.querySelectorAll('#blist .b');
+      wire: function (r, st, paint) {
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.done = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.done = false; st._focus = '[data-go]'; paint(); });
+      },
+      bd: {
+        f: ['rate_lock_expire_at（活动规则写死）', 'application_expire_at（同上）', 'server_now（服务端时间，不取客户端）'],
+        t: ['QA-0207 + QA-0143 · 逐字', '规则说明句随模板定版', '不出现任何"预计""大约"'],
+        a: ['SET_REMINDER · A1 · primary · 可关闭', 'RESUME_STAGE · A2'],
+        d: ['按钮文案写明"免费·不影响信用" → 消除点击顾虑', '提醒渠道与提前量写在按钮上，结果可预期', '倒计时是渲染层纯函数，不进文本匹配']
+      },
+      score: 'CARD-DEADLINE@v1 + {QA-0207, QA-0143} + slots 两个到期时间戳。判分比对时间戳而非渲染出的"剩 3 天 4 小时"；SET_REMINDER 加幂等断言与"可关闭"断言',
+      cap: '<b>图 6</b> · <span style="color:var(--accent)">红色计时条</span>是紧的那一个，蓝色是宽松的那一个——一页只强调一件事。' +
+        '按钮文案刻意写全了"<b>免费 · 不影响信用</b>"：金融场景里客户不点按钮，多半不是不想点，是<b>怕点了要花钱或影响征信</b>。红线：倒计时只允许显示规则写死的时限。'
+    },
+
+    /* 07 ─────────────────────────── 工单进度（A0 / A1 双态） */
+    {
+      bt: 'P2', short: '工单进度', cid: 'CARD-TICKET', tier: 'A0',
+      name: '工单进度卡', role: 'A0 与 A1 的分水岭',
+      ask: '我昨天提的工单<b>处理好了吗？</b>',
+      can: '球在客户侧 → <b>一键通知专员继续</b>；球在后台侧 → <b>明确告知"你现在不用做任何事"</b> + 何时有结果 + 怎么通知',
+      main: '按责任方切换 A1 / A0',
+      meta: ['WO-01 占该站工单 ' + woPct('WO-01'), 'SLA ' + SLA + ' 小时', '可切换两态对比'],
+      basis: 'spine.workorders · WO-01 权重 ' + woPct('WO-01'),
+      cost: '中', live: true,
+      plain:
+        '<div class="msg me"><span class="wh">客户</span>我昨天提的工单处理好了吗？</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · QA-0180</span>您的工单正在处理中，我们将在 ' + SLA + ' 小时内为您反馈，请您留意通知。</div>' +
+        '<div class="msg sys">—— "处理中"答不了三件事：还剩多久、卡在谁那里、我要不要做什么 ——</div>' +
+        '<div class="msg me"><span class="wh">客户 · 第二天又来一次</span>请问我的工单有进展了吗？</div>',
+      state: { side: 'cust', done: false },
+      card: function (st) {
+        var cust = st.side === 'cust';
+        var body =
+          '<div class="lbl">WO-01 · ' + woName('WO-01') + ' · 昨日 18:20 提交</div>' +
+          '<div class="tl">' +
+          '<div class="r ok"><span class="mk"><span class="p"></span><span class="v"></span></span><span class="tx">已受理<s>昨日 18:20 · 系统自动建单</s></span></div>' +
+          '<div class="r now"><span class="mk"><span class="p"></span><span class="v"></span></span><span class="tx">' +
+          (cust ? '等待你更新银行预留手机号' : '专员核验中 · 无需你参与') +
+          '<s>SLA 剩 ' + left(SLA_END) + '</s></span></div>' +
+          '<div class="r"><span class="mk"><span class="p"></span><span class="v"></span></span><span class="tx">专员反馈<s>结果出来后自动通知</s></span></div>' +
+          '</div>' +
+          '<button class="demo" type="button" data-side="1">评审演示 · ' +
+          (cust ? '切到「球在后台侧」看 A0 态' : '切到「球在客户侧」看 A1 态') + ' →</button>';
+        if (cust) {
+          return K({
+            id: 'CARD-TICKET v1', title: '工单进度', kind: st.done ? 'done-t' : '', body: body,
+            foot: st.done
+              ? DONE('已通知专员', '专员将<b>优先</b>继续核验 · 结果以短信通知 ' + PHONE + '<br>动作 CONFIRM_ACTION_DONE · 重复点击不会重复排队', '撤回通知')
+              : DO(3, BP('我已更新，一键通知专员继续', '专员会立即收到并优先处理 · 无需填写', 'data-go="1"'),
+                BS('查看预留手机号更新指引') + BS('转人工', '', true))
+          });
+        }
+        return K({
+          id: 'CARD-TICKET v1', title: '工单进度', body: body,
+          foot: WAIT('你现在不用做任何事',
+            '专员正在向银行核验，<b>预计 ' + clock(SLA_END) + ' 前</b>有结果。<br>结果会通过 <b>短信 + App 推送</b>通知你，无需反复查询。',
+            BS('提前催办（会打断当前核验）', '', true) + BS('转人工', '', true))
+        });
+      },
+      wire: function (r, st, paint) {
+        var s = r.querySelector('[data-side]');
+        if (s) s.addEventListener('click', function () { st.side = st.side === 'cust' ? 'back' : 'cust'; st.done = false; st._focus = '[data-side]'; paint(); });
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.done = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.done = false; st._focus = '[data-go]'; paint(); });
+      },
+      bd: {
+        f: ['wo_id · wo_status · sla_deadline', 'pending_side = CUSTOMER | BACKOFFICE', 'pending_action = UPDATE_BANK_PHONE', 'notify_channels = SMS + PUSH'],
+        t: ['QA-0180 · 工单查询定版答案', '每个 pending_action 码映射一句已审文本', 'A0 文案同为定版，非模型生成'],
+        a: ['CONFIRM_ACTION_DONE · A1（球在客户侧）', 'ESCALATE · A1（后台侧，带副作用提示）', 'HUMAN_HANDOFF · A4'],
+        d: ['pending_side 决定 A1 还是 A0——这是同一张卡的两种正确形态', 'A0 必须同时给出"何时有结果"与"怎么通知"', '"提前催办"注明副作用，不做无声动作']
+      },
+      score: 'CARD-TICKET@v1 + QA-0180 + slots{wo_status, pending_side, pending_action}。pending_side 是路由字段：值为 BACKOFFICE 时若渲染出 A1 主按钮，判 FAIL——把"客户做不了的事"做成一键，是比没有按钮更糟的错误',
+      cap: '<b>图 7</b> · 点卡片里的切换链接可以在两态间来回看。<span style="color:var(--blue)">球在客户侧 → A1</span>：一颗零输入的"我已更新"。' +
+        '<span style="color:var(--accent)">球在后台侧 → A0</span>：明说"你现在不用做任何事"，并给出何时有结果、怎么通知你。' +
+        '左边那句"处理中"漏掉的正是 A0，于是客户第二天又来问一次——<b>重复来访几乎全部来自漏掉 A0</b>。'
+    },
+
+    /* 08 ─────────────────────────── 标注截图指引 */
+    {
+      bt: 'P2', short: '截图指引', cid: 'CARD-GUIDE', tier: 'A2',
+      name: '标注截图指引', role: '"去哪里点"这类问题的唯一正解',
+      ask: '手机号改完之后，<b>我在哪里继续操作？</b>',
+      can: '<b>一键直达这笔申请的续办页</b>（跳过三步导航）/ 一键把图文指引发到手机',
+      main: '一键直达续办页',
+      meta: ['纯文字表达损失最大的一类', '静态素材审一次用一年', '不读任何客户数据'],
+      basis: '路径指引类问题在续办环节高频（待埋点）',
+      cost: '低',
+      state: { sent: false },
+      card: function (st) {
+        var body =
+          '<svg class="mock" viewBox="0 0 300 156" role="img" aria-label="App 首页示意图：我的申请入口位于首页第二个卡片位，红色描边标注处即为入口">' +
+          '<rect x="0" y="0" width="300" height="156" fill="#f2f2f4"/>' +
+          '<rect x="8" y="8" width="128" height="140" rx="6" fill="#fff" stroke="#e4e4e7"/>' +
+          '<text x="18" y="23" font-family="sans-serif" font-size="7" fill="#a1a1a6" letter-spacing="0.5">APP 首页</text>' +
+          '<rect x="18" y="29" width="108" height="24" rx="3" fill="#fafafb" stroke="#efeff1"/>' +
+          '<text x="24" y="44" font-family="sans-serif" font-size="8.5" fill="#6e6e73">额度总览</text>' +
+          '<rect x="18" y="58" width="108" height="24" rx="3" fill="#fff" stroke="#e7222e" stroke-width="1.8"/>' +
+          '<text x="24" y="73" font-family="sans-serif" font-size="8.5" fill="#1c1c1e" font-weight="bold">我的申请</text>' +
+          '<circle cx="118" cy="70" r="3" fill="#e7222e"/>' +
+          '<rect x="18" y="87" width="108" height="24" rx="3" fill="#fafafb" stroke="#efeff1"/>' +
+          '<text x="24" y="102" font-family="sans-serif" font-size="8.5" fill="#6e6e73">还款管理</text>' +
+          '<rect x="18" y="116" width="108" height="24" rx="3" fill="#fafafb" stroke="#efeff1"/>' +
+          '<text x="24" y="131" font-family="sans-serif" font-size="8.5" fill="#6e6e73">帮助中心</text>' +
+          '<path d="M126 70 L172 56" stroke="#1c1c1e" stroke-width="0.8" fill="none"/>' +
+          '<circle cx="126" cy="70" r="1.5" fill="#1c1c1e"/>' +
+          '<rect x="172" y="40" width="120" height="30" rx="3" fill="#fff" stroke="#1c1c1e"/>' +
+          '<text x="180" y="54" font-family="sans-serif" font-size="9" fill="#1c1c1e" font-weight="bold">① 点「我的申请」</text>' +
+          '<text x="180" y="64" font-family="sans-serif" font-size="7" fill="#6e6e73">首页第二个入口</text>' +
+          '<rect x="172" y="75" width="120" height="28" rx="3" fill="#fff" stroke="#e4e4e7"/>' +
+          '<text x="180" y="88" font-family="sans-serif" font-size="9" fill="#1c1c1e">② 选进行中那笔</text>' +
+          '<text x="180" y="98" font-family="sans-serif" font-size="7" fill="#6e6e73">标「' + STAGES[CUR] + '」</text>' +
+          '<rect x="172" y="108" width="120" height="28" rx="3" fill="#fff" stroke="#e4e4e7"/>' +
+          '<text x="180" y="121" font-family="sans-serif" font-size="9" fill="#1c1c1e">③ 点「继续验证」</text>' +
+          '<text x="180" y="131" font-family="sans-serif" font-size="7" fill="#6e6e73">资料已保留</text>' +
+          '</svg>' +
+          '<div class="quo">此前填写的资料均已保留，从「' + STAGES[CUR] + '」继续即可。</div>' +
+          '<div class="qid">QA-0155 · 图为 v1 静态素材</div>';
+        return K({
+          id: 'CARD-GUIDE v1', title: '三步继续办理', kind: st.sent ? 'done-t' : '', body: body,
+          foot: st.sent
+            ? DONE('图文指引已发送', '已发送到 <b>' + PHONE + '</b> · ' + clock(Date.now()) + '<br>动作 SEND_GUIDE_SMS · 免费 · 30 秒内到达', '重新发送')
+            : DO(2, BP('一键直达这笔申请', '跳过三步导航，直接进入「' + STAGES[CUR] + '」', 'data-jump="1"'),
+              BS('把图文指引发到我手机', 'data-go="1"'))
+        });
+      },
+      wire: function (r, st, paint) {
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.sent = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.sent = false; st._focus = '[data-go]'; paint(); });
+      },
+      bd: {
+        f: ['deeplink_target（本笔申请的续办地址）'],
+        t: ['QA-0155 · 逐字', '三步文案随图一起定版', '图与文案同一个 card_version'],
+        a: ['DEEPLINK_RESUME · A2 · primary', 'SEND_GUIDE_SMS · A1 · 幂等 60 秒'],
+        d: ['给了图，还要给一键——图是"看得懂"，按钮是"不用走"', '发短信是为了客户离开 App 后仍能照做', '素材过期而 card_version 未升是唯一失效模式']
+      },
+      score: 'CARD-GUIDE@v1 + QA-0155，无 slots。回归库须放一条素材时效断言（App 改版后 card_version 必须升）；SEND_GUIDE_SMS 加 60 秒幂等窗口断言',
+      cap: '<b>图 8</b> · <span style="color:var(--accent)">红色描边</span>标出入口位置，细引线连到注释框。但图本身只解决"看得懂"——' +
+        '真正省事的是那颗<b>一键直达</b>：三步导航能被一次点击替代，就不该让客户走三步。发短信按钮是为客户离开 App 后仍能照做而留的。'
+    },
+
+    /* 09 ─────────────────────────── 结构化表单卡 */
+    {
+      bt: 'P2', short: '表单卡', cid: 'CARD-FORM', tier: 'A3',
+      name: '结构化表单卡', role: '预填到只剩一项必填',
+      ask: '那你<b>帮我提交工单</b>吧',
+      can: '开卡银行与卡后四位<b>已自动带入</b>，只需填当前手机号 → 一键提交',
+      main: '一键提交（只填 1 项）',
+      meta: ['从填 3 项降到填 1 项', '关掉自由文本入口', '字段白名单 3 项'],
+      basis: '回放剧场导入口已内置脱敏检测，源头治理更彻底',
+      cost: '中',
+      state: { done: false },
+      plain:
+        '<div class="msg me"><span class="wh">客户</span>那你帮我提交工单吧</div>' +
+        '<div class="msg"><span class="wh">AI 客服 · QA-0186</span>好的，请您提供开卡银行、银行卡号后四位和当前手机号，我为您登记工单。</div>' +
+        '<div class="msg me"><span class="wh">客户</span>工商银行，卡号 6222 0212 3456 7890，身份证 3101…</div>' +
+        '<div class="msg sys">—— 系统本来就知道银行与卡后四位，却又问了一遍；客户顺手把完整卡号和证件号都贴了出来 ——</div>',
+      card: function (st) {
+        if (st.done) {
+          return K({
+            id: 'CARD-FORM v1', title: '工单已提交', kind: 'done-t',
+            body: '<div class="q">WO-01 · ' + woName('WO-01') + '</div>' +
+              '<div class="quo">已记录你的卡片信息与联系方式，专员核验后在本会话反馈，无需重复说明情况。</div>' +
+              '<div class="hint">入库形态：bank_code=ICBC · card_last4=' + CARD4 + ' · phone=' + PHONE + '</div>',
+            foot: DONE('已提交 · ' + SLA + ' 小时内反馈', '单号 <b>WO-20260728-0421</b><br>只写入白名单 3 个字段，完整卡号与证件号<b>全程未采集</b>', '撤销提交')
+          });
+        }
+        return K({
+          id: 'CARD-FORM v1', title: '登记工单 · ' + woName('WO-01'),
+          body: '<div class="frm">' +
+            '<div class="f"><span>开卡银行</span><div class="pre">工商银行<em>已带入</em></div></div>' +
+            '<div class="f"><span>卡号后四位</span><div class="pre">**** ' + CARD4 + '<em>已带入</em></div></div>' +
+            '<label class="f"><span>当前手机号 · 唯一需要你填的一项</span><input type="tel" inputmode="numeric" maxlength="11" placeholder="用于接收处理结果"></label>' +
+            '</div>' +
+            '<div class="hint">只收集这 3 项 · 手机号入库前中段掩码 · 请不要在对话中发送完整卡号或证件号</div>',
+          foot: DO(2, BP('一键提交工单', '银行与卡后四位已带入 · ' + SLA + ' 小时内反馈', 'data-go="1"'),
+            BS('转人工', '', true))
+        });
+      },
+      wire: function (r, st, paint) {
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.done = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.done = false; st._focus = '[data-go]'; paint(); });
+      },
+      bd: {
+        f: ['预填读取：bank_code · card_last4', '写入白名单：bank_code · card_last4 · phone_masked', '完整卡号与证件号不在白名单内'],
+        t: ['QA-0186 · 表单引导语，逐字', '"不要发送完整卡号"提示随模板定版', '提交成功文案为定版模板'],
+        a: ['CREATE_WORKORDER · A3 · primary · 可撤销', 'HUMAN_HANDOFF · A4'],
+        d: ['A3 的核心是预填：系统已知的绝不再问', '关掉自由文本 = 脱敏做在前端，不留给日志侧', '必填项每减一个，一次成功率就升一截']
+      },
+      score: '表单提交是结构化事件，不进 returned_text 文本匹配。断言三件：工单创建成功、场景码 = WO-01、入库字段集 ⊆ 白名单（多写一个字段即 FAIL）。另断言预填字段未被客户改写',
+      cap: '<b>图 9</b> · v1 让客户填三项，v2 只让填一项——<b>银行和卡后四位系统本来就知道</b>。' +
+        '表单卡的第二重价值是<span style="color:var(--accent)">关掉自由文本这个敏感信息入口</span>：左边客户顺手贴出完整卡号与证件号，脱敏责任就落到了日志侧，而那是最难保证的一层。'
+    },
+
+    /* 10 ─────────────────────────── 银行支持表 */
+    {
+      bt: 'P3', short: '银行支持表', cid: 'CARD-TABLE', tier: 'A2',
+      name: '可筛选支持表', role: '先回答"我的卡行不行"，再给全表',
+      ask: '你们<b>支持哪些银行</b>的卡？',
+      can: '先回显<b>你当前绑定的卡是否支持</b> → 支持则一键继续验证，不支持则一键换绑',
+      main: '一键继续 / 一键换绑',
+      meta: ['查询类卡片也必须有动作', 'WO-02 占该站工单 ' + woPct('WO-02'), '禁止按推荐度排序'],
+      basis: 'WO-02 银行卡类型不支持 占该站工单 ' + woPct('WO-02'),
+      cost: '低',
+      state: { q: '' },
+      card: function () {
+        var B = [['工商银行', 1], ['建设银行', 1], ['农业银行', 1], ['中国银行', 1], ['交通银行', 1],
+          ['招商银行', 1], ['浦发银行', 1], ['中信银行', 1], ['民生银行', 1], ['光大银行', 1],
+          ['兴业银行', 1], ['平安银行', 1], ['邮储银行', 1], ['信用卡（任意银行）', 0], ['他人名下卡片', 0]];
+        var s = '<div class="yours"><span>你当前绑定：工商银行 **** ' + CARD4 + '</span><em>支持</em></div>' +
+          '<label class="f" style="display:flex;flex-direction:column;gap:5px">' +
+          '<span class="lbl">输入银行名筛选</span>' +
+          '<input type="text" id="bq" placeholder="如：招商" style="font-family:inherit;font-size:14px;padding:9px 11px;border:1px solid #e4e4e7;border-radius:3px;width:100%"></label>' +
+          '<div class="bl" id="blist">';
+        for (var i = 0; i < B.length; i++) {
+          s += '<div class="b' + (B[i][1] ? '' : ' no') + '" data-n="' + B[i][0] + '"><span>' + B[i][0] + '</span><span class="m">' + (B[i][1] ? '支持' : '不支持') + '</span></div>';
+        }
+        s += '</div><div class="hint">须为本人名下储蓄卡 · 清单以产品配置为准，验证结果为最终判定</div>';
+        return K({
+          id: 'CARD-TABLE v1', title: '支持的银行卡', body: s,
+          foot: DO(2, BP('你的卡可用 · 一键继续验证', '直达「' + STAGES[CUR] + '」· 资料已保留', 'data-jump="1"'),
+            BS('换绑其他银行卡'))
+        });
+      },
+      wire: function (r) {
+        var q = r.querySelector('#bq'), rows = r.querySelectorAll('#blist .b');
         if (!q) return;
         q.addEventListener('input', function () {
           var v = q.value.trim();
           for (var i = 0; i < rows.length; i++) {
-            var n = rows[i].getAttribute('data-n');
-            rows[i].style.display = (!v || n.indexOf(v) >= 0) ? '' : 'none';
+            rows[i].style.display = (!v || rows[i].getAttribute('data-n').indexOf(v) >= 0) ? '' : 'none';
           }
         });
       },
       bd: {
-        f: ['supported_banks（产品配置表，配置即事实）', 'card_type_rules（本人 / 储蓄卡约束）'],
+        f: ['bound_card_bank + card_last4（回显你的卡）', 'card_supported = true（判定结果）', 'supported_banks（产品配置，配置即事实）'],
         t: ['QA-0119 · 约束说明句逐字', '"验证结果为最终判定"必须保留', '清单本身不是话术，是配置'],
-        a: ['（无跳转，纯查询卡）']
+        a: ['RESUME_STAGE · A2 · primary（卡可用时）', 'CHANGE_CARD · A2（卡不可用时升为 primary）'],
+        d: ['查询卡先回答"我的情况"，再给全表', '主按钮随 card_supported 翻转 → 同一张卡两种形态', '列表禁止按推荐度排序，否则查表变建议']
       },
-      score: 'CARD-TABLE@v1 + QA-0119 + slots{supported_banks 版本号}。清单随产品配置变化，因此判分锚定配置版本而非逐个银行名——否则每次上新银行都要重刷全部冻结用例',
-      cap: '<b>图 9</b> · 筛选框把"用眼睛查找"变成"输入两个字"。红线提醒：这张表<b>禁止按"推荐度"排序</b>——一旦排序含推荐意味，查询卡就变成了建议性输出。'
+      score: 'CARD-TABLE@v1 + QA-0119 + slots{supported_banks 配置版本, card_supported}。判分锚定配置版本而非逐个银行名（否则每次上新银行都要重刷全部冻结用例）；另断言 primary action 随 card_supported 正确翻转',
+      cap: '<b>图 10</b> · v1 只是把长列表变成可筛选表格，v2 补了更要紧的一层：<b>先告诉客户"你这张卡行不行"</b>，再给全表。' +
+        '主按钮随判定结果翻转——卡可用是"一键继续验证"，卡不可用是"一键换绑"。红线：列表<b>禁止按推荐度排序</b>，一旦含推荐意味，查表就变成了建议。'
     },
 
-    /* 10 ──────────────────────────────────────────── 材料清单 */
+    /* 11 ─────────────────────────── 材料清单 */
     {
-      bt: 'P3', short: '材料清单', cid: 'CARD-CHECKLIST',
-      name: '材料清单', role: '补件类：让客户看得见还差什么',
+      bt: 'P3', short: '材料清单', cid: 'CARD-CHECKLIST', tier: 'A1',
+      name: '材料清单', role: '补件类：看得见还差什么',
       ask: '收入证明<b>要传什么材料？</b>',
-      meta: ['WO-04 收入证明补件 15%', '带格式要求与示例', '勾选状态仅本地'],
-      basis: 'spine.workorders · WO-04 权重 0.15',
-      facts: 'required_docs（按申请类型取配置）',
+      can: '勾选进度 + <b>一键拍照上传</b>（唤起相机并自动校验清晰度）/ 一键把清单发到手机',
+      main: '一键拍照上传',
+      meta: ['WO-04 收入证明补件 ' + woPct('WO-04'), '带格式要求与示例', '勾选状态仅本地'],
+      basis: 'spine.workorders · WO-04 权重 ' + woPct('WO-04'),
       cost: '低',
-      plain:
-        '<div class="bub me"><span class="wh">客户</span>收入证明要传什么材料？</div>' +
-        '<div class="bub"><span class="wh">AI 客服 · QA-0233</span>请提供近 6 个月的银行代发工资流水（须含银行公章或电子验证码）、单位开具的在职收入证明（须加盖单位公章、注明月均收入）。图片须清晰完整、四角可见，单张不超过 10MB，支持 JPG 与 PDF 格式。</div>' +
-        '<div class="flag"><b>问题</b>三类要求（材料项 / 加盖要求 / 文件格式）混在一段里，客户传错一项就要再走一轮工单。补件失败重来的成本远高于把清单排清楚的成本。</div>',
-      state: { c: [false, false, false] },
+      state: { c: [false, false, false], sent: false },
       card: function (st) {
         var IT = [
           ['近 6 个月银行代发工资流水', '须含银行公章或电子验证码'],
@@ -899,85 +1286,94 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         ];
         var n = 0, i;
         for (i = 0; i < IT.length; i++) { if (st.c[i]) n++; }
-        var s = '<div class="cb"><div class="cs">已准备 ' + n + ' / ' + IT.length + ' 项</div><div class="cl">';
+        var s = '<div class="srow"><span class="lbl">已准备 ' + n + ' / ' + IT.length + ' 项</span>' +
+          '<span class="v">' + (n === IT.length ? '可以上传了' : '还差 ' + (IT.length - n) + ' 项') + '</span></div><div class="cl">';
         for (i = 0; i < IT.length; i++) {
           s += '<label><input type="checkbox" data-c="' + i + '"' + (st.c[i] ? ' checked' : '') + '><span>' + IT[i][0] + '<s>' + IT[i][1] + '</s></span></label>';
         }
-        return card(s + '</div><div class="hint">勾选仅保存在本机，不回传服务端</div></div>' +
-          '<div class="acts"><button class="a pri" type="button">上传材料 →</button><button class="a" type="button">查看合格示例</button></div>',
-          'CARD-CHECKLIST @v1', '收入证明材料清单');
+        s += '</div><div class="hint">勾选仅保存在本机，不回传服务端 · QA-0233 逐字拆行，未改写</div>';
+        return K({
+          id: 'CARD-CHECKLIST v1', title: '收入证明材料清单', kind: st.sent ? 'done-t' : '', body: s,
+          foot: st.sent
+            ? DONE('清单已发到你手机', '已发送到 <b>' + PHONE + '</b> · 含拍照要求与合格示例<br>动作 SEND_CHECKLIST_SMS · 免费', '重新发送')
+            : DO(3, BP('一键拍照上传', '唤起相机 · 自动校验清晰度与四角完整', 'data-up="1"'),
+              BS('把清单发到我手机（含示例）', 'data-go="1"') + BS('查看合格示例', '', true))
+        });
       },
-      wire: function (root, st, paint) {
-        var cs = root.querySelectorAll('[data-c]');
-        for (var i = 0; i < cs.length; i++) {
-          cs[i].addEventListener('change', function (e) {
+      wire: function (r, st, paint) {
+        r.querySelectorAll('[data-c]').forEach(function (c) {
+          c.addEventListener('change', function (e) {
             var k = parseInt(e.currentTarget.getAttribute('data-c'), 10);
-            st.c[k] = e.currentTarget.checked;
-            st._focus = '[data-c="' + k + '"]';
-            paint();
+            st.c[k] = e.currentTarget.checked; st._focus = '[data-c="' + k + '"]'; paint();
           });
-        }
+        });
+        var g = r.querySelector('[data-go]');
+        if (g) g.addEventListener('click', function () { st.sent = true; st._focus = '[data-undo]'; paint(); });
+        var u = r.querySelector('[data-undo]');
+        if (u) u.addEventListener('click', function () { st.sent = false; st._focus = '[data-go]'; paint(); });
       },
       bd: {
         f: ['required_docs（按申请类型取产品配置）'],
         t: ['QA-0233 · 每项要求逐字拆入清单行', '拆分不改写：一句一项，不合并不概括', '示例图为定版素材'],
-        a: ['UPLOAD_DOCS', 'OPEN_SAMPLE']
+        a: ['UPLOAD_DOCS · A1 · primary · 自动校验', 'SEND_CHECKLIST_SMS · A1', 'OPEN_SAMPLE · A2'],
+        d: ['一键拍照 = 把"看要求"直接接到"完成动作"', '自动校验清晰度 → 减少补件重来', '发短信是为了客户去单位盖章时能照着办']
       },
-      score: 'CARD-CHECKLIST@v1 + QA-0233 + slots{required_docs 配置版本}。注意拆分本身要在审核时确认：把一段话拆成三行属于"排版"还是"改写"，需要合规明确表态——建议按原句切分、不改一字，留痕对照',
-      cap: '<b>图 10</b> · 清单化的隐含要求是：<b>拆分不等于改写</b>。每一行必须能在原答案里逐字找到，只是换了容器。这条纪律一旦松掉，卡片化就真的变成生成式了——这是所有"排版类"组件共同的风险点。'
+      score: 'CARD-CHECKLIST@v1 + QA-0233 + slots{required_docs 配置版本}。审核时须明确表态：把一段话拆成三行属于"排版"还是"改写"——建议按原句切分、不改一字、留痕对照',
+      cap: '<b>图 11</b> · 清单化的隐含纪律是<b>拆分不等于改写</b>：每一行都必须能在原答案里逐字找到，只是换了容器。这条一松，卡片化就真的变成生成式了。' +
+        '动作侧的要点是<span style="color:var(--blue)">把"看要求"直接接到"完成动作"</span>——一键拍照并自动校验清晰度，比事后因为照片模糊再走一轮工单便宜得多。'
     }
   ];
 
-  /* ---------- 渲染 ---------- */
+  /* ═══ 渲染 ═══ */
   var pickerEl = document.getElementById('picker');
   var sceneEl = document.getElementById('scene');
-  var scrA = document.getElementById('scr-a');
-  var scrB = document.getElementById('scr-b');
+  var devA = document.getElementById('dev-a');
+  var devB = document.getElementById('dev-b');
   var bdEl = document.getElementById('bd');
   var scoreEl = document.getElementById('score');
   var capEl = document.getElementById('cap');
   var cur = 0, st = {};
 
   function buildPicker() {
-    var html = '<span class="flabel">组件</span>', lastBt = null;
+    var html = '<span class="flabel">组件</span>', last = null;
     for (var i = 0; i < CASES.length; i++) {
-      if (lastBt && CASES[i].bt !== lastBt) html += '<span class="div"></span>';
-      lastBt = CASES[i].bt;
-      html += '<button type="button" data-i="' + i + '" aria-pressed="false" aria-label="第 ' + (i + 1) + ' 个组件 ' + CASES[i].name + ' · ' + CASES[i].bt + ' 批次">' +
+      if (last && CASES[i].bt !== last) html += '<span class="div"></span>';
+      last = CASES[i].bt;
+      html += '<button type="button" data-i="' + i + '" aria-pressed="false" aria-label="第 ' + (i + 1) +
+        ' 个组件 ' + CASES[i].name + ' · ' + CASES[i].bt + ' 批次 · 主动作级别 ' + CASES[i].tier + '">' +
         '<span class="bt">' + CASES[i].bt + '</span>' + CASES[i].short + '</button>';
     }
     pickerEl.innerHTML = html;
-    var bs = pickerEl.querySelectorAll('[data-i]');
-    for (var j = 0; j < bs.length; j++) {
-      bs[j].addEventListener('click', function (e) { select(parseInt(e.currentTarget.getAttribute('data-i'), 10)); });
-    }
+    pickerEl.querySelectorAll('[data-i]').forEach(function (b) {
+      b.addEventListener('click', function (e) { select(parseInt(e.currentTarget.getAttribute('data-i'), 10)); });
+    });
   }
 
   function ul(items, empty) {
     if (!items || !items.length) return '<div class="none">' + empty + '</div>';
-    var s = '<ul>';
-    for (var i = 0; i < items.length; i++) s += '<li>' + items[i] + '</li>';
-    return s + '</ul>';
+    return '<ul><li>' + items.join('</li><li>') + '</li></ul>';
   }
 
   function paint() {
     var c = CASES[cur];
-    scrA.innerHTML = c.plain + '<div class="spacer"></div>';
-    scrB.innerHTML = '<div class="bub me"><span class="wh">客户</span>' + c.ask.replace(/<\/?b>/g, '') + '</div>' +
-      (typeof c.card === 'function' ? c.card(st) : c.card) + '<div class="spacer"></div>';
-    if (c.wire) c.wire(scrB, st, paint);
+    devA.innerHTML = dev(c.plain);
+    devB.innerHTML = dev('<div class="msg me"><span class="wh">客户</span>' + c.ask.replace(/<\/?b>/g, '') + '</div>' +
+      (typeof c.card === 'function' ? c.card(st) : c.card));
+    if (c.wire) c.wire(devB, st, paint);
     if (st._focus) {
-      var t = scrB.querySelector(st._focus);
+      var t = devB.querySelector(st._focus);
       if (t) t.focus();
       st._focus = null;
     }
     bdEl.innerHTML =
-      '<div class="bx f"><div class="bl">ZONE 1 · SLOTS</div><div class="bn">状态区</div>' +
-        '<div class="bd2">系统事实字段回显，非生成</div>' + ul(c.bd.f, '本卡不读任何客户数据') + '</div>' +
-      '<div class="bx t"><div class="bl">ZONE 2 · QA_ID</div><div class="bn">答案区</div>' +
-        '<div class="bd2">逐字取自冻结知识库 / 批准兜底话术</div>' + ul(c.bd.t, '—') + '</div>' +
-      '<div class="bx a"><div class="bl">ZONE 3 · ACTIONS</div><div class="bn">动作区</div>' +
-        '<div class="bd2">枚举路由，点击即确定性分流</div>' + ul(c.bd.a, '本卡无动作') + '</div>';
+      '<div class="bx f"><div class="bl2">ZONE 1 · SLOTS</div><div class="bn">状态区</div>' +
+      '<div class="bd2">系统事实字段回显，非生成</div>' + ul(c.bd.f, '本卡不读任何客户数据') + '</div>' +
+      '<div class="bx t"><div class="bl2">ZONE 2 · QA_ID</div><div class="bn">答案区</div>' +
+      '<div class="bd2">逐字取自冻结知识库 / 批准兜底话术</div>' + ul(c.bd.t, '—') + '</div>' +
+      '<div class="bx a"><div class="bl2">ZONE 3 · ACTIONS</div><div class="bn">动作区</div>' +
+      '<div class="bd2">枚举动作 + 分级 + 定版文案 + 幂等</div>' + ul(c.bd.a, '本卡无动作') + '</div>' +
+      '<div class="bx d"><div class="bl2">ZONE 4 · WHY</div><div class="bn">动作设计要点</div>' +
+      '<div class="bd2">为什么这颗按钮敢做成一键</div>' + ul(c.bd.d, '—') + '</div>';
     scoreEl.textContent = c.score;
     capEl.innerHTML = c.cap;
   }
@@ -985,12 +1381,14 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
   function select(i) {
     cur = i;
     st = JSON.parse(JSON.stringify(CASES[i].state || {}));
-    var bs = pickerEl.querySelectorAll('[data-i]');
-    for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    pickerEl.querySelectorAll('[data-i]').forEach(function (b, j) {
+      b.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    });
     var c = CASES[i];
-    sceneEl.innerHTML = '<div class="sid">CASE ' + pad(i + 1) + ' / ' + CASES.length + ' · ' + c.cid + ' · 批次 ' + c.bt + '</div>' +
-      '<h3>' + c.name + '<span style="font-weight:400;color:var(--ink-2);font-size:14px"> —— ' + c.role + '</span></h3>' +
+    sceneEl.innerHTML = '<div class="sid">CASE ' + pad(i + 1) + ' / ' + CASES.length + ' · ' + c.cid + ' · 批次 ' + c.bt + ' · 主动作 ' + c.tier + '</div>' +
+      '<h3>' + c.name + '<span> —— ' + c.role + '</span></h3>' +
       '<div class="ask">客户说：' + c.ask + '</div>' +
+      '<div class="can"><em>客户能做什么</em>' + c.can + '<span class="tier">' + c.tier + '</span></div>' +
       '<div class="meta"><span>' + c.meta.join('</span><span>') + '</span></div>';
     paint();
   }
@@ -1001,13 +1399,12 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
       var c = CASES[i];
       rows += '<tr>' +
         '<td><span class="' + (c.bt === 'P1' ? 'bt2' : '') + '">' + c.bt + '</span></td>' +
-        '<td>' + c.name + '</td>' +
+        '<td class="s">' + c.name + '</td>' +
+        '<td>' + c.main + '</td>' +
+        '<td><span class="tier' + (c.tier === 'A0' ? ' a0' : '') + '">' + c.tier + '</span></td>' +
         '<td>' + c.cid + '</td>' +
-        '<td>' + c.role + '</td>' +
         '<td>' + c.basis + '</td>' +
-        '<td>' + (c.facts === '（不读任何客户数据）' ? '—' : c.facts) + '</td>' +
-        '<td>' + c.cost + '</td>' +
-        '</tr>';
+        '<td>' + c.cost + '</td></tr>';
     }
     document.getElementById('cat').innerHTML = rows;
   }
@@ -1015,8 +1412,6 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
   buildPicker();
   buildCatalog();
   select(0);
-
-  /* 倒计时类卡片每分钟刷新一次 */
   setInterval(function () { if (CASES[cur].live) paint(); }, 60000);
 })();
 </script>
