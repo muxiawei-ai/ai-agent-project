@@ -335,7 +335,7 @@
       <h1>客服回复卡片图鉴</h1>
       <hr class="rule">
       <div class="sub">
-        <span>十一个组件 · 纯文字 / 卡片同屏对照</span>
+        <span>十二个组件 · 现状 / 优化同屏对照</span>
         <span id="spine-ver">数据脊柱 · 未接入</span>
         <span><a class="home" href="index.html">← 返回作战室</a></span>
       </div>
@@ -354,11 +354,11 @@
         <div class="scene" id="scene"></div>
         <div class="phones">
           <div class="col a">
-            <div class="ct"><span>纯文字回复（现状）</span><span class="tag">PLAIN TEXT</span></div>
+            <div class="ct"><span id="lab-a">纯文字回复（现状）</span><span class="tag" id="tag-a">PLAIN TEXT</span></div>
             <div id="dev-a"></div>
           </div>
           <div class="col b">
-            <div class="ct"><span>卡片回复（提案 · 可点击）</span><span class="tag">CARD + ACTION</span></div>
+            <div class="ct"><span id="lab-b">卡片回复（提案 · 可点击）</span><span class="tag" id="tag-b">CARD + ACTION</span></div>
             <div id="dev-b"></div>
           </div>
         </div>
@@ -387,7 +387,7 @@
             <tbody id="cat"></tbody>
           </table>
         </div>
-        <div class="figcap"><b>图 12</b> · v2 的目录加了「客户能做什么」这一列，并且<b>不允许为空</b>——一个组件如果说不出主动作，它就还没设计完。
+        <div class="figcap"><b>图 <span id="fig-cat"></span></b> · v2 的目录加了「客户能做什么」这一列，并且<b>不允许为空</b>——一个组件如果说不出主动作，它就还没设计完。
           <span style="color:var(--accent)">第一批五个</span>先做：能力菜单卡与兜底卡覆盖面最大，进度卡频次最高，澄清芯片成本最低，
           分步排查器只做「还款卡验证」这一个站点——该站转化率 0.52 为全旅程最低，且 WO-01 与 WO-02 两个场景占该站工单的 44%。</div>
       </div>
@@ -447,7 +447,7 @@
             </div>
           </div>
         </div>
-        <div class="figcap"><b>图 13</b> · 五级动作阶梯回答的是同一个问题：<b>客户现在能做什么</b>。
+        <div class="figcap"><b>图 <span id="fig-ladder"></span></b> · 五级动作阶梯回答的是同一个问题：<b>客户现在能做什么</b>。
           A1–A4 是"能做，且一键做完"；<span style="color:var(--accent)">A0 是"不能做，但必须说清楚"</span>——A0 最容易被漏，而它制造的重复来访最多。
           每张卡最多一个主动作：两个主按钮并列等于没有主按钮。</div>
       </div>
@@ -510,7 +510,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
             </div>
           </div>
         </div>
-        <div class="figcap"><b>图 14</b> · 四段式把审查面切成三套定版物料：<span style="color:var(--blue)">卡片模板</span>、知识库文本、
+        <div class="figcap"><b>图 <span id="fig-anat"></span></b> · 四段式把审查面切成三套定版物料：<span style="color:var(--blue)">卡片模板</span>、知识库文本、
           <span style="color:var(--ai)">按钮文案与动作清单</span>——各审一次、各带版本号。风险面比一条会变的自由文本更小，而且可回归。</div>
       </div>
     </div>
@@ -537,12 +537,12 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
           <div class="bad"><b>典型越界</b>为了"个性化"把完整 profile 传进渲染层，由前端决定显示哪些</div>
         </div>
       </div>
-      <div class="figcap"><b>图 15</b> · 内容三红线共同的判据：卡片只允许出现①系统事实字段 ②定版文本 ③枚举动作。
+      <div class="figcap"><b>图 <span id="fig-guard"></span></b> · 内容三红线共同的判据：卡片只允许出现①系统事实字段 ②定版文本 ③枚举动作。
         凡是需要模型"想一下"才能填的位置，都不能出现在卡片里——按钮上的字也算。</div>
     </div>
 
     <footer>
-      本页十一个组件、全部对话、字段、单号与时限均为<b>虚构演示数据</b>，用于业务与合规评审时统一讨论口径，不代表已确认的产品规则或时效承诺。
+      本页十二个组件、全部对话、字段、单号与时限均为<b>虚构演示数据</b>，用于业务与合规评审时统一讨论口径，不代表已确认的产品规则或时效承诺。
       手机屏内的<b>品牌文字标与字体均为占位</b>，正式版须替换为官方 CI 资源（字体、标识、色值以品牌规范为准）。
       进度、工单、时限三类卡片的取数口径与 `docs/data/spine.js` 共用，接入真实数据时复制为 `spine.local.js` 填写——<b>真实客户数据与真实产品规则永远不要 commit</b>。
       卡片模板、按钮文案与动作清单一旦选定，即与知识库同级纳入版本管理与冻结门。
@@ -707,7 +707,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['能力披露把 NLU 负担前移到客户点选', '客户不必"会问"，只需"会选"', '边界声明同时管理预期，降低强答压力']
       },
       score: 'CARD-MENU@v1 + QA-0101 + actions 六项 action_id 有序集合精确匹配。清单顺序禁止个性化排序——排序一旦随客户变化，它就成了推荐',
-      cap: '<b>图 1</b> · 固定回答体系最大的隐性失败源是<b>客户不知道能问什么</b>：左边那段"请您直接描述问题"把难题推回给客户，右边把六件能一键办的事直接摆出来，并诚实列出做不到的三件。' +
+      cap: '固定回答体系最大的隐性失败源是<b>客户不知道能问什么</b>：左边那段"请您直接描述问题"把难题推回给客户，右边把六件能一键办的事直接摆出来，并诚实列出做不到的三件。' +
         '这张卡同时解决两件事——<span style="color:var(--blue)">告知能做什么</span>与<span style="color:var(--accent)">管理预期</span>，而全部文本都是定版的。'
     },
 
@@ -762,7 +762,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['主动作零输入：编号/失败次数/卡点码 slots 已有', '撤销窗口 2 分钟 → 满足"可撤回"才给一键', '幂等键 = 申请号 + 工单场景码']
       },
       score: 'CARD-PROGRESS@v1 + QA-0142 + slots{stage_index:3, stages_done:3, block_code:"BANK_PHONE_MISMATCH"} 四者精确匹配；再加动作断言：触发 CREATE_WO_01 后工单状态机到 WO_CREATED，且同键重复触发只产生一张工单',
-      cap: '<b>图 2</b> · 左边是流程复述，右边是位置感 + 一颗零输入的主按钮。<span style="color:var(--blue)">蓝点</span>为已完成站、<span style="color:var(--accent)">红圈</span>为当前卡点站。' +
+      cap: '左边是流程复述，右边是位置感 + 一颗零输入的主按钮。<span style="color:var(--blue)">蓝点</span>为已完成站、<span style="color:var(--accent)">红圈</span>为当前卡点站。' +
         '按钮之所以能做到"无需填写"，是因为申请编号、失败次数、卡点码全在 slots 里——<b>凡是系统已知的字段，就不该再问客户一遍</b>。点一下即变完成态并给出撤销窗口。'
     },
 
@@ -833,7 +833,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['NLU 从"判定者"降为"召回者"', '召回错客户能看见并纠正，判定错客户只见一个错答案', '答案卡不空手：确认问题后立刻给一键动作']
       },
       score: '候选集为有序枚举 → 期望值 = 该 case 的 candidate_set；点击后 Actual_Route 恒等于 expected_route。SET_REMINDER 另加幂等断言：连点两次只有一条提醒',
-      cap: '<b>图 3</b> · 这一屏直接取自回放剧场 S001 的翻车轮。左边模型赌一个意图并赌错；右边把三个<span style="color:var(--ai)">已批准问题</span>摆出来让客户点。' +
+      cap: '这一屏直接取自回放剧场 S001 的翻车轮。左边模型赌一个意图并赌错；右边把三个<span style="color:var(--ai)">已批准问题</span>摆出来让客户点。' +
         '关键改动在后半段：<b>确认问题之后不能只给一段答案就结束</b>——利率有到期日，那就给一颗"一键设提醒"，把答案变成能被执行的事。'
     },
 
@@ -930,11 +930,151 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['每个终端节点必须配一个主动作，不许"排查完就结束"', '排查路径随动作带走 → 转人工不用重述', '排查树 N 个终端 = N 条冻结用例']
       },
       score: '排查树 N 个终端 → 冻结用例 = N 条路径断言（路径序列 + 终端 qa_id + 该节点 primary action_id）。分支树与按钮文案同为预先审批物料，比一段一百二十字长文本更容易过审与回归',
-      cap: '<b>图 4</b> · 左边把四条原因一次倒给客户；右边一屏一问、三步落到根因，<b>每个终端节点都必须配一个一键动作</b>——排查完不给动作，等于把客户送到路口就走了。' +
+      cap: '左边把四条原因一次倒给客户；右边一屏一问、三步落到根因，<b>每个终端节点都必须配一个一键动作</b>——排查完不给动作，等于把客户送到路口就走了。' +
         '<span style="color:var(--accent)">这是第一批里唯一"贵"的组件</span>，所以只做还款卡验证一个站点。'
     },
 
-    /* 05 ─────────────────────────── 兜底三段卡 */
+    /* 05 ─────────────────────────── 人脸识别失败指引（对照线上现状） */
+    {
+      bt: 'P1', short: '人脸识别', cid: 'CARD-FACEID', tier: 'A1',
+      name: '人脸识别失败指引', role: '不知道原因就不要断言原因',
+      ask: '人脸识别失败了，<b>是什么原因？</b>',
+      can: '先确认你看到的提示（4 选 1）→ 针对性指引 → <b>一键重新识别</b>；连续 3 次不过自动升级为工单 / 视频核身 / 转人工',
+      main: '一键重新识别',
+      meta: ['对照线上现状改造', 'WO-03 占该站工单 ' + woPct('WO-03'), '双态：有失败码 / 无失败码'],
+      basis: 'spine.workorders · WO-03 人脸识别反复失败 ' + woPct('WO-03'),
+      cost: '中',
+      labels: ['现状实现 · 线上截图复刻', 'AS-IS', '优化后 · 可点击', 'TO-BE'],
+      state: { mode: 'ask', pick: -1, tries: 2 },
+      plain:
+        '<div class="msg me"><span class="wh">客户</span>人脸识别失败了，是什么原因？</div>' +
+        '<div class="k warn"><div class="top"></div>' +
+        '<div class="kh"><span class="kt" style="color:#b5502f">⚠ 画面有点模糊</span></div>' +
+        '<div class="kb"><div>请找一个光线明亮的地方，保持手机与视线平齐，摘掉帽子或眼镜再试一次。</div>' +
+        '<div style="height:86px;border:1px dashed #d5d5da;border-radius:3px;display:flex;align-items:center;' +
+        'justify-content:center;font-size:10.5px;color:#a1a1a6;text-align:center;line-height:1.5">' +
+        '陌生人正脸大图<br>右下角水印「AI 生成」</div>' +
+        '<div style="text-align:center;font-size:12px;color:#14a44a">✓ 正确示范</div>' +
+        '<div style="display:flex;gap:8px">' +
+        '<div style="flex:1;height:56px;border:1px dashed #d5d5da;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:#a1a1a6">人像 · AI 生成</div>' +
+        '<div style="flex:1;height:56px;border:1px dashed #d5d5da;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:#a1a1a6">人像 · AI 生成</div></div>' +
+        '<div style="display:flex;gap:8px;font-size:11px;color:#e7222e">' +
+        '<span style="flex:1;text-align:center">✕ 环境过暗</span><span style="flex:1;text-align:center">✕ 人脸模糊</span></div>' +
+        '<div style="border-top:1px dashed #d5d5da;padding-top:8px;font-size:10.5px;color:#a1a1a6;text-align:center">' +
+        '⌄ 折叠线以下 ⌄<br>唯一出口「返回重新验证」在这里</div></div></div>' +
+        '<div class="msg sys">—— 标题断言「模糊」，下面却同时列出「过暗」和「模糊」两种原因，卡片自己否定了自己 ——</div>',
+      card: function (st) {
+        /* 三条动作指引：线稿图示，不用真人照片 */
+        var GUIDE =
+          '<svg class="mock" viewBox="0 0 300 122" role="img" aria-label="三条动作指引示意图：光源在手机这一侧、手机与眼睛齐高、摘掉帽子眼镜口罩">' +
+          '<g fill="none" stroke="#6e6e73" stroke-width="1.3" stroke-linecap="round">' +
+          /* ① 光源在手机这一侧 */
+          '<circle cx="50" cy="17" r="6.5" stroke="#1c69d4"/>' +
+          '<g stroke="#1c69d4"><path d="M50 6v-3M50 31v3M39 17h-3M64 17h3M42.5 9.5l-2-2M57.5 9.5l2-2"/></g>' +
+          '<path d="M50 36v9" stroke="#1c69d4"/><path d="M46.6 42l3.4 4 3.4-4" stroke="#1c69d4"/>' +
+          '<rect x="41" y="49" width="18" height="27" rx="2.5"/>' +
+          '<circle cx="50" cy="95" r="10"/><path d="M34 114q16-11 32 0"/>' +
+          /* ② 手机与眼睛齐高 */
+          '<circle cx="128" cy="60" r="12"/><path d="M140 60l5 3-5 2"/>' +
+          '<circle cx="133" cy="55.5" r="1.2" fill="#6e6e73"/>' +
+          '<path d="M146 55h24" stroke="#1c69d4" stroke-dasharray="3 3"/>' +
+          '<rect x="170" y="41" width="15" height="28" rx="2.5" stroke="#1c69d4"/>' +
+          '<path d="M120 74v32M116 106h8"/>' +
+          /* ③ 摘掉帽子眼镜口罩 */
+          '<circle cx="250" cy="62" r="14"/>' +
+          '<path d="M237 52q13-16 26 0M232 52h36"/>' +
+          '<circle cx="244" cy="64" r="4.2"/><circle cx="256" cy="64" r="4.2"/><path d="M248.2 64h3.6"/>' +
+          '<path d="M231 82l38-36" stroke="#e7222e" stroke-width="2.2"/>' +
+          '</g>' +
+          '<g font-family="sans-serif" font-size="9" fill="#1c1c1e" text-anchor="middle">' +
+          '<text x="50" y="120">光在手机这一侧</text>' +
+          '<text x="150" y="120">手机与眼睛齐高</text>' +
+          '<text x="250" y="120">摘掉帽子眼镜口罩</text></g></svg>';
+
+        var TIP = [
+          { t: '提示「光线太暗」', c: 'LOW_LIGHT', a: '请到光线明亮的地方，让光源在手机这一侧，不要背对窗户或灯。' },
+          { t: '提示「请正对屏幕」', c: 'FACE_ANGLE', a: '把手机举到与眼睛齐高，正对屏幕，让整张脸完整出现在框内。' },
+          { t: '提示「检测超时」', c: 'TIMEOUT', a: '网络不稳定会导致检测超时，请切换到信号良好的环境后重试。' },
+          { t: '没注意 / 记不清了', c: null, a: '按下面三条做通常就能通过；如果仍不通过，可以直接转人工视频核身。' }
+        ];
+
+        /* 状态区：本次是否拿得到失败码，决定能不能断言原因。
+           客户自选的提示只是"自述"，不能冒充系统判定——两者在卡片上必须可区分。 */
+        var fact;
+        if (st.mode === 'code') {
+          fact = '<div class="blk" style="background:#eef4fd"><b style="color:#1c69d4">系统判定：光线不足</b>' +
+            '<s>fail_code = LOW_LIGHT · 来自核验 SDK 回调</s></div>';
+        } else if (st.pick >= 0 && TIP[st.pick].c) {
+          fact = '<div class="blk" style="background:#f7f7f8"><b style="color:#6e6e73">你说你看到的是「' +
+            TIP[st.pick].t.replace(/提示「|」/g, '') + '」</b>' +
+            '<s>fail_code = null · 客户自述，非系统判定 · self_reported = ' + TIP[st.pick].c + '</s></div>';
+        } else {
+          fact = '<div class="blk" style="background:#f7f7f8"><b style="color:#6e6e73">本次失败原因未获取到</b>' +
+            '<s>fail_code = null · 你是在会话中提问，系统没有本次回调</s></div>';
+        }
+
+        var head = '<div class="srow"><span class="lbl">' + STAGES[1] + ' · 人脸识别</span>' +
+          '<span class="v">已尝试 ' + st.tries + ' 次</span></div>' + fact +
+          '<div class="quo">本次未通过<b>不影响</b>你的申请，可以直接重试。</div><div class="qid">QA-0071</div>';
+
+        var demo = '<button class="demo" type="button" data-mode="1">评审演示 · ' +
+          (st.mode === 'ask' ? '切到「系统拿到失败码」的形态' : '切到「客户会话提问、无失败码」的形态') + ' →</button>';
+
+        /* 形态 A：无失败码 → 先澄清，禁止断言 */
+        if (st.mode === 'ask' && st.pick < 0) {
+          var s = '<div class="chips">';
+          for (var i = 0; i < TIP.length; i++) s += '<button class="chip" type="button" data-t="' + i + '">' + TIP[i].t + '<em>›</em></button>';
+          return K({
+            id: 'CARD-FACEID v1', title: '人脸识别没通过',
+            body: head + '<div class="q">你当时看到的提示是哪一条？</div>' +
+              '<div class="hint">失败原因不止一种，我不猜——你选一下，我给对应的做法。</div>' + demo,
+            foot: DO(4, s + '</div>', '', '选一个，我给对应做法')
+          });
+        }
+        var t = st.mode === 'code' ? TIP[0] : TIP[st.pick];
+        var many = st.tries >= 3;
+        return K({
+          id: 'CARD-FACEID v1', title: st.mode === 'code' ? '本次未通过：光线不足' : t.t.replace(/提示「|」/g, '') || '再试一次',
+          kind: many ? 'warn' : '',
+          body: head + '<div class="quo">' + t.a + '</div><div class="qid">QA-0071 · 逐字定版答案</div>' +
+            GUIDE + demo,
+          foot: many
+            ? DO(3, BP('转人工视频核身', '专员在线协助核身 · 无需再自己拍 · 约 2 分钟', 'data-retry="1"'),
+              BS('提交工单 · ' + woName('WO-03')) + BS('还想再自己试一次', 'data-retry="1"', true),
+              '已连续 ' + st.tries + ' 次未通过，建议换个方式')
+            : DO(3, BP('再试一次 · 重新识别', '照上面三条做 · 大约 10 秒 · 不限次数、不影响申请', 'data-retry="1"'),
+              BS('换个提示重新选', 'data-t="-1"', true) + BS('转人工视频核身', '', true))
+        });
+      },
+      wire: function (r, st, paint) {
+        r.querySelectorAll('[data-t]').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            st.pick = parseInt(e.currentTarget.getAttribute('data-t'), 10);
+            st._focus = st.pick < 0 ? '[data-t="0"]' : '[data-retry]'; paint();
+          });
+        });
+        var m = r.querySelector('[data-mode]');
+        if (m) m.addEventListener('click', function () {
+          st.mode = st.mode === 'ask' ? 'code' : 'ask'; st.pick = -1; st._focus = '[data-mode]'; paint();
+        });
+        var rt = r.querySelector('[data-retry]');
+        if (rt) rt.addEventListener('click', function () { st.tries = st.tries >= 3 ? 2 : st.tries + 1; st._focus = '[data-retry]'; paint(); });
+      },
+      bd: {
+        f: ['fail_code（核验 SDK 回调；会话提问时为 null）', 'self_reported（客户自选，与 fail_code 分开存）', 'stage = 开始操作 · 人脸识别 · retry_count = 2', 'liveness_lock_rule（重试上限，待产品确认）'],
+        t: ['QA-0071 · 每条原因对应一句定版做法', '"不影响申请"为定版安抚句', '三条动作指引与图示同一个 card_version'],
+        a: ['RETRY_FACEID · A1 · primary · 幂等', 'VIDEO_KYC · A4（重试 ≥3 次升为 primary）', 'CREATE_WO_03 · A1', 'CLARIFY · A1（无失败码时）'],
+        d: ['fail_code = null 时禁止断言原因 → 改用澄清芯片', '客户自述与系统判定分开存、分开显示，不许混为一谈', '真人照片换成线稿图示：无肖像、无 AI 生成人脸、信息密度更高', 'retry_count ≥ 3 自动把主动作从"再试"换成"换个方式"']
+      },
+      score: 'CARD-FACEID@v1 + QA-0071 + slots{fail_code, retry_count}。两条硬断言：① fail_code = null 时若渲染出任何断言性标题（如"画面有点模糊"），判 FAIL；② retry_count ≥ 3 时 primary 必须为 VIDEO_KYC 或 CREATE_WO_03，仍为 RETRY_FACEID 判 FAIL',
+      cap: '左边是线上现状的版式复刻。它"怪"在一处硬伤：客户是在<b>会话里主动提问</b>，系统手上没有本次失败码，卡片却断言「画面有点模糊」，' +
+        '而下方又同时列出<span style="color:var(--accent)">「环境过暗」与「人脸模糊」</span>两种原因——自己否定了自己的标题。' +
+        '右边的改法是：<b>没有失败码就不断言</b>，让客户选他看到的提示（点"评审演示"可切到有失败码的形态，那时才允许直接断言）；' +
+        '真人照片换成<span style="color:var(--blue)">线稿图示</span>——人脸核验反欺诈场景里摆一张"AI 生成"的脸，观感与合规都别扭；' +
+        '主动作提到首屏，且连点几次会看到 <b>retry_count ≥ 3 自动升级</b>为视频核身与工单。'
+    },
+
+    /* 06 ─────────────────────────── 兜底三段卡 */
     {
       bt: 'P1', short: '兜底卡', cid: 'CARD-FALLBACK', tier: 'A4',
       name: '兜底四段卡', role: '让"不能回答"变得体面',
@@ -978,7 +1118,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['兜底不等于拒绝：状态 + 话术 + 一键去处', '等待时长与营业时间必须显示 → 等待可预期', '要点随转接带走 → 客户不用重说一遍']
       },
       score: 'CARD-FALLBACK@v1 + route=BUSINESS_FALLBACK + QA-FB-03 精确匹配。兜底级别错（WRONG_FALLBACK_TIER）与话术不符（FALLBACK_TEXT_MISMATCH）仍按原口径判；另加转接断言：HUMAN_HANDOFF 触发后会话上下文完整落到坐席工作台',
-      cap: '<b>图 5</b> · 四段式在兜底场景收益最大：<span style="color:var(--blue)">状态区</span>让客户知道系统认得他，答案区仍是逐字定版话术，' +
+      cap: '四段式在兜底场景收益最大：<span style="color:var(--blue)">状态区</span>让客户知道系统认得他，答案区仍是逐字定版话术，' +
         '<span style="color:var(--ai)">可做区</span>给出一键转接、排队位次与营业时间。同一句"我答不了"，一边是拒绝，一边是<b>路径</b>。'
     },
 
@@ -1027,7 +1167,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['按钮文案写明"免费·不影响信用" → 消除点击顾虑', '提醒渠道与提前量写在按钮上，结果可预期', '倒计时是渲染层纯函数，不进文本匹配']
       },
       score: 'CARD-DEADLINE@v1 + {QA-0207, QA-0143} + slots 两个到期时间戳。判分比对时间戳而非渲染出的"剩 3 天 4 小时"；SET_REMINDER 加幂等断言与"可关闭"断言',
-      cap: '<b>图 6</b> · <span style="color:var(--accent)">红色计时条</span>是紧的那一个，蓝色是宽松的那一个——一页只强调一件事。' +
+      cap: '<span style="color:var(--accent)">红色计时条</span>是紧的那一个，蓝色是宽松的那一个——一页只强调一件事。' +
         '按钮文案刻意写全了"<b>免费 · 不影响信用</b>"：金融场景里客户不点按钮，多半不是不想点，是<b>怕点了要花钱或影响征信</b>。红线：倒计时只允许显示规则写死的时限。'
     },
 
@@ -1091,7 +1231,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['pending_side 决定 A1 还是 A0——这是同一张卡的两种正确形态', 'A0 必须同时给出"何时有结果"与"怎么通知"', '"提前催办"注明副作用，不做无声动作']
       },
       score: 'CARD-TICKET@v1 + QA-0180 + slots{wo_status, pending_side, pending_action}。pending_side 是路由字段：值为 BACKOFFICE 时若渲染出 A1 主按钮，判 FAIL——把"客户做不了的事"做成一键，是比没有按钮更糟的错误',
-      cap: '<b>图 7</b> · 点卡片里的切换链接可以在两态间来回看。<span style="color:var(--blue)">球在客户侧 → A1</span>：一颗零输入的"我已更新"。' +
+      cap: '点卡片里的切换链接可以在两态间来回看。<span style="color:var(--blue)">球在客户侧 → A1</span>：一颗零输入的"我已更新"。' +
         '<span style="color:var(--accent)">球在后台侧 → A0</span>：明说"你现在不用做任何事"，并给出何时有结果、怎么通知你。' +
         '左边那句"处理中"漏掉的正是 A0，于是客户第二天又来问一次——<b>重复来访几乎全部来自漏掉 A0</b>。'
     },
@@ -1157,7 +1297,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['给了图，还要给一键——图是"看得懂"，按钮是"不用走"', '发短信是为了客户离开 App 后仍能照做', '素材过期而 card_version 未升是唯一失效模式']
       },
       score: 'CARD-GUIDE@v1 + QA-0155，无 slots。回归库须放一条素材时效断言（App 改版后 card_version 必须升）；SEND_GUIDE_SMS 加 60 秒幂等窗口断言',
-      cap: '<b>图 8</b> · <span style="color:var(--accent)">红色描边</span>标出入口位置，细引线连到注释框。但图本身只解决"看得懂"——' +
+      cap: '<span style="color:var(--accent)">红色描边</span>标出入口位置，细引线连到注释框。但图本身只解决"看得懂"——' +
         '真正省事的是那颗<b>一键直达</b>：三步导航能被一次点击替代，就不该让客户走三步。发短信按钮是为客户离开 App 后仍能照做而留的。'
     },
 
@@ -1212,7 +1352,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['A3 的核心是预填：系统已知的绝不再问', '关掉自由文本 = 脱敏做在前端，不留给日志侧', '必填项每减一个，一次成功率就升一截']
       },
       score: '表单提交是结构化事件，不进 returned_text 文本匹配。断言三件：工单创建成功、场景码 = WO-01、入库字段集 ⊆ 白名单（多写一个字段即 FAIL）。另断言预填字段未被客户改写',
-      cap: '<b>图 9</b> · v1 让客户填三项，v2 只让填一项——<b>银行和卡后四位系统本来就知道</b>。' +
+      cap: 'v1 让客户填三项，v2 只让填一项——<b>银行和卡后四位系统本来就知道</b>。' +
         '表单卡的第二重价值是<span style="color:var(--accent)">关掉自由文本这个敏感信息入口</span>：左边客户顺手贴出完整卡号与证件号，脱敏责任就落到了日志侧，而那是最难保证的一层。'
     },
 
@@ -1263,7 +1403,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['查询卡先回答"我的情况"，再给全表', '主按钮随 card_supported 翻转 → 同一张卡两种形态', '列表禁止按推荐度排序，否则查表变建议']
       },
       score: 'CARD-TABLE@v1 + QA-0119 + slots{supported_banks 配置版本, card_supported}。判分锚定配置版本而非逐个银行名（否则每次上新银行都要重刷全部冻结用例）；另断言 primary action 随 card_supported 正确翻转',
-      cap: '<b>图 10</b> · v1 只是把长列表变成可筛选表格，v2 补了更要紧的一层：<b>先告诉客户"你这张卡行不行"</b>，再给全表。' +
+      cap: 'v1 只是把长列表变成可筛选表格，v2 补了更要紧的一层：<b>先告诉客户"你这张卡行不行"</b>，再给全表。' +
         '主按钮随判定结果翻转——卡可用是"一键继续验证"，卡不可用是"一键换绑"。红线：列表<b>禁止按推荐度排序</b>，一旦含推荐意味，查表就变成了建议。'
     },
 
@@ -1319,7 +1459,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
         d: ['一键拍照 = 把"看要求"直接接到"完成动作"', '自动校验清晰度 → 减少补件重来', '发短信是为了客户去单位盖章时能照着办']
       },
       score: 'CARD-CHECKLIST@v1 + QA-0233 + slots{required_docs 配置版本}。审核时须明确表态：把一段话拆成三行属于"排版"还是"改写"——建议按原句切分、不改一字、留痕对照',
-      cap: '<b>图 11</b> · 清单化的隐含纪律是<b>拆分不等于改写</b>：每一行都必须能在原答案里逐字找到，只是换了容器。这条一松，卡片化就真的变成生成式了。' +
+      cap: '清单化的隐含纪律是<b>拆分不等于改写</b>：每一行都必须能在原答案里逐字找到，只是换了容器。这条一松，卡片化就真的变成生成式了。' +
         '动作侧的要点是<span style="color:var(--blue)">把"看要求"直接接到"完成动作"</span>——一键拍照并自动校验清晰度，比事后因为照片模糊再走一轮工单便宜得多。'
     }
   ];
@@ -1356,6 +1496,12 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
 
   function paint() {
     var c = CASES[cur];
+    /* 少数组件的"现状"本身就是卡片（如线上已实现的人脸识别指引），列头据实标注 */
+    var L = c.labels || ['纯文字回复（现状）', 'PLAIN TEXT', '卡片回复（提案 · 可点击）', 'CARD + ACTION'];
+    document.getElementById('lab-a').textContent = L[0];
+    document.getElementById('tag-a').textContent = L[1];
+    document.getElementById('lab-b').textContent = L[2];
+    document.getElementById('tag-b').textContent = L[3];
     devA.innerHTML = dev(c.plain);
     devB.innerHTML = dev('<div class="msg me"><span class="wh">客户</span>' + c.ask.replace(/<\/?b>/g, '') + '</div>' +
       (typeof c.card === 'function' ? c.card(st) : c.card));
@@ -1375,7 +1521,7 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
       '<div class="bx d"><div class="bl2">ZONE 4 · WHY</div><div class="bn">动作设计要点</div>' +
       '<div class="bd2">为什么这颗按钮敢做成一键</div>' + ul(c.bd.d, '—') + '</div>';
     scoreEl.textContent = c.score;
-    capEl.innerHTML = c.cap;
+    capEl.innerHTML = '<b>图 ' + (cur + 1) + '</b> · ' + c.cap;   /* 编号动态生成，增删组件不会错号 */
   }
 
   function select(i) {
@@ -1408,6 +1554,11 @@ answer_text: <span class="c2">"您的申请目前处于还款卡验证环节…�
     }
     document.getElementById('cat').innerHTML = rows;
   }
+
+  /* 章节图注编号接在组件图注之后，随组件数自动顺延 */
+  ['fig-cat', 'fig-ladder', 'fig-anat', 'fig-guard'].forEach(function (id, i) {
+    document.getElementById(id).textContent = CASES.length + 1 + i;
+  });
 
   buildPicker();
   buildCatalog();
