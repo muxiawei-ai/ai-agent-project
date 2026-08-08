@@ -19,12 +19,30 @@ def fail(message: str, failures: list[str]) -> None:
     failures.append(message)
 
 
-def cell_text(cell: ET.Element) -> str:
+def shared_strings(archive: zipfile.ZipFile) -> list[str]:
+    try:
+        root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
+    except KeyError:
+        return []
+    return [
+        "".join(node.text or "" for node in item.findall(".//m:t", NS))
+        for item in root.findall("m:si", NS)
+    ]
+
+
+def cell_text(cell: ET.Element, shared: list[str] | None = None) -> str:
     inline = cell.find("m:is", NS)
     if inline is not None:
         return "".join(node.text or "" for node in inline.findall(".//m:t", NS))
     value = cell.find("m:v", NS)
-    return value.text if value is not None and value.text is not None else ""
+    if value is None or value.text is None:
+        return ""
+    if cell.attrib.get("t") == "s" and shared:
+        try:
+            return shared[int(value.text)]
+        except (ValueError, IndexError):
+            return ""
+    return value.text
 
 
 def sheet_paths(archive: zipfile.ZipFile) -> dict[str, str]:
@@ -154,6 +172,31 @@ def main() -> int:
                     f"99_Selfcheck lacks an explicit negative-path assertion for {required}",
                     failures,
                 )
+
+        # COUNTIFS 的 criteria 走通配符语义：标识符里含 * ? ~ 会让
+        # Consistency_Flag 静默算错而不报错。见 03-rules/数据字段与枚举.md。
+        shared = shared_strings(archive)
+        identifier_columns = {
+            "01_KB_Catalog": ["A"],
+            "04_Frozen_Cases": ["A"],
+            "05_Run_Results": ["A", "B", "C"],
+            "06_Scoring": ["A", "B"],
+        }
+        for sheet_name, columns in identifier_columns.items():
+            root = ET.fromstring(archive.read(paths[sheet_name]))
+            for cell in root.findall(".//m:c", NS):
+                reference = cell.attrib.get("r", "")
+                match = re.match(r"([A-Z]+)(\d+)$", reference)
+                if not match or match.group(1) not in columns or match.group(2) == "1":
+                    continue
+                value = cell_text(cell, shared)
+                bad = [ch for ch in "*?~" if ch in value]
+                if bad:
+                    fail(
+                        f"{sheet_name}!{reference} identifier {value!r} contains "
+                        f"COUNTIFS wildcard character(s) {''.join(bad)!r}",
+                        failures,
+                    )
 
         lookups = ET.fromstring(archive.read(paths["08_Lookups"]))
         failure_types = {
