@@ -210,17 +210,20 @@ def main() -> int:
                 failures,
             )
 
+    # 断言规则的「存在」，而不是它的措辞。此处曾用正则匹配中文散文，
+    # 改一个近义词就会误红——一个会因改写而报警的检查，最终会被当噪音关掉。
     rules_path = repo / "03-rules" / "数据字段与枚举.md"
     rules_text = rules_path.read_text(encoding="utf-8")
-    delimiter_rule = re.search(
-        r"(?:禁止|不得|不允许)[^\n]{0,100}\|\|\|[^\n]{0,100}(?:成员|答案|转义)",
-        rules_text,
-    )
-    if not delimiter_rule:
-        fail(
-            "Data-field rules do not explicitly prohibit an unescaped ||| inside an acceptable-answer member",
-            failures,
-        )
+    required_rule_anchors = {
+        "no-nested-answer-delimiter": "acceptable-answer members must not contain an unescaped |||",
+        "identifier-charset": "identifiers must not contain COUNTIFS wildcard characters",
+    }
+    for anchor, description in required_rule_anchors.items():
+        if f"<!-- rule-anchor: {anchor} -->" not in rules_text:
+            fail(
+                f"Data-field rules no longer carry the '{anchor}' anchor ({description})",
+                failures,
+            )
 
     if not (repo / "tools" / "prepare_uat_workbook.py").is_file():
         fail("Deterministic workbook capacity preparer is missing", failures)
