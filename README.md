@@ -1,3 +1,39 @@
+# AI Agent Evaluation Toolkit
+
+**An open-source, reproducible framework for testing customer-service AI agents** — deterministic UAT, adversarial red-teaming, frozen blind tests, human approval gates, PII safeguards, and regression scoring.
+
+Most AI agent projects stop at the demo. This toolkit covers the gap between a working demo and production-grade QA for regulated customer journeys, where a wrong answer is a compliance incident rather than a bad review.
+
+### What it does
+
+| Stage | Mechanism |
+|---|---|
+| Knowledge-base audit | Structured profiling of intents, near-duplicates, and scope conflicts before any test generation |
+| Test generation | Positive/gap, confusable-boundary, and safety/out-of-scope cases produced by one model |
+| Independent review | A *different* model in a *fresh* session reviews for intent drift, semantic duplicates, and coverage gaps |
+| Human approval gate | Business and compliance sign-off; unapproved cases are mechanically blocked from execution |
+| Version freeze | Cases are projected against a pinned knowledge-base version; version mismatch at run time is auto-blocked |
+| Blind test | Independently generated held-out set that must not be derived from the working set |
+| Black-box execution | Agent outputs are recorded verbatim, with run batch, environment, and loaded KB version |
+| Deterministic scoring | Exact-match scoring only — no LLM "semantically close" judgments — plus wrong-route, false-fallback, forced-answer, and consistency metrics |
+| Release gates | Hard gates on sensitive-case handling, forced answers, high-risk misrouting, and unknown outputs |
+
+The pipeline is deliberately built so that generation, review, and scoring cannot collude: they use different models, different sessions, and a scoring layer that is a spreadsheet formula rather than a model call. A self-check worksheet (`99_Selfcheck`) covers each failure class with positive and negative controls, so any change to the scoring logic must restore a full pass before results are trusted.
+
+### Also included
+
+A set of self-contained HTML tools (`docs/index.html`) for customer-journey mapping, conversation replay with QA annotations, a strategy-lever simulation sandbox, a red-team test bench, and a shadow-agent training drill.
+
+### Data safety
+
+Everything in this repository is **synthetic**. Real data is wired in through a gitignored local file (`docs/data/spine.local.js`), and the conversation-replay import path has built-in PII detection that blocks names, phone numbers, ID numbers, and card numbers. Real customer data and proprietary business rules must never be committed — Git history cannot truly be erased.
+
+### License
+
+Apache-2.0. See [LICENSE](LICENSE).
+
+---
+
 # AI 客服 UAT GitHub Copilot 内网执行包
 
 本执行包用于在公司电脑和 GitHub Copilot 内完成 AI 客服知识库体检、测试问题生成、人工审核、知识库整改、盲测、黑盒执行和确定性判分。包内不含任何真实知识库或客户数据。
