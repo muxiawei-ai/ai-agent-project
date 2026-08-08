@@ -10,7 +10,7 @@ Most AI agent projects stop at the demo. This toolkit covers the gap between a w
 |---|---|
 | Knowledge-base audit | Structured profiling of intents, near-duplicates, and scope conflicts before any test generation |
 | Test generation | Positive/gap, confusable-boundary, and safety/out-of-scope cases produced by one model |
-| Independent review | A *different* model in a *fresh* session reviews for intent drift, semantic duplicates, and coverage gaps |
+| Independent review | A *different* model in a *fresh* session (required by process — see the enforcement table below) reviews for intent drift, semantic duplicates, and coverage gaps |
 | Human approval gate | Business and compliance sign-off; unapproved cases are mechanically blocked from execution |
 | Version freeze | Cases are projected against a pinned knowledge-base version; version mismatch at run time is auto-blocked |
 | Blind test | Independently generated held-out set that must not be derived from the working set |
@@ -18,7 +18,24 @@ Most AI agent projects stop at the demo. This toolkit covers the gap between a w
 | Deterministic scoring | Exact-match scoring only — no LLM "semantically close" judgments — plus wrong-route, false-fallback, forced-answer, and consistency metrics |
 | Release gates | Hard gates on sensitive-case handling, forced answers, high-risk misrouting, and unknown outputs |
 
-The pipeline is deliberately built so that generation, review, and scoring cannot collude: they use different models, different sessions, and a scoring layer that is a spreadsheet formula rather than a model call. A self-check worksheet (`99_Selfcheck`) covers each failure class with positive and negative controls, so any change to the scoring logic must restore a full pass before results are trusted.
+### What is enforced, and by what
+
+A guarantee is only as strong as the thing enforcing it. This project has both machine-enforced gates and operator discipline, and the difference is worth stating plainly rather than presenting them at one level:
+
+| Property | Enforced by | What happens if violated |
+|---|---|---|
+| Unapproved cases never execute | **Workbook formula** | `freeze_gate=NOT_APPROVED`; scored `Is_P0=YES` even if the row passes |
+| Results must match the frozen KB version | **Workbook formula** | Auto-`BLOCKED/VERSION_MISMATCH`, excluded from all rate denominators |
+| Scoring is exact-match, never semantic | **Workbook formula** | `EXACT()`/`FIND()`/`SUMPRODUCT(--EXACT())`; asserted by `tools/validate_uat_workbook.py` in CI |
+| Scoring covers every executed row | **Workbook formula** | Row-count reconciliation on `07_Dashboard`; reporting is barred when it disagrees |
+| Regression suite actually runs | **CI** | `.github/workflows/ci.yml` on every push and PR |
+| Generation and review use different models/sessions | **Operator discipline** | Nothing detects a violation — `03b_Review_Results` holds no formulas and there is no reviewer-model field to compare against |
+| Blind-test cases are not derived from the working set | **Operator discipline + reviewing model's judgment** | Not mechanically checkable |
+| Names are removed from imported conversations | **Operator discipline** | The import guard does not detect names |
+
+The first five are why scoring can be trusted without trusting a model: the scoring layer is a spreadsheet formula, not a model call, and `99_Selfcheck` asserts each failure class with positive *and* negative controls, so a formula that silently returns blank fails the self-check instead of passing it.
+
+The last three are real gaps, not omissions in the write-up. Mechanizing the independence check is tracked as future work: it needs a `reviewer_config` field alongside `generator_config`, and an `independence_gate` on `04_Frozen_Cases` shaped like the existing `freeze_gate`.
 
 ### Also included
 
