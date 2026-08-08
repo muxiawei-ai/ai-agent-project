@@ -26,7 +26,9 @@ A set of self-contained HTML tools (`docs/index.html`) for customer-journey mapp
 
 ### Data safety
 
-Everything in this repository is **synthetic**. Real data is wired in through a gitignored local file (`docs/data/spine.local.js`), and the conversation-replay import path has built-in PII detection that blocks names, phone numbers, ID numbers, and card numbers. Real customer data and proprietary business rules must never be committed — Git history cannot truly be erased.
+Everything in this repository is **synthetic**. Real data is wired in through a gitignored local file (`docs/data/spine.local.js`), and the conversation-replay import path runs a best-effort PII check that blocks mainland-China mobile numbers, ID numbers, payment-card numbers (prefix + Luhn), and email addresses — including the space- and dash-separated forms people actually paste off a screen.
+
+Two limits are stated deliberately rather than papered over: the check **does not detect personal names** (Chinese names have no reliable surface form; a regex for them would false-positive constantly and train users to ignore the warning), so names must be redacted by hand. And it is client-side, which makes it a guard against accidental pastes, **not a security boundary**. Real customer data and proprietary business rules must never be committed — Git history cannot truly be erased.
 
 ### License
 
@@ -52,7 +54,7 @@ Apache-2.0. See [LICENSE](LICENSE).
 
 基础设施：`.claude/skills/atlas-style/`（统一视觉规范技能）与 `docs/data/spine.js`（共享数据源）。
 
-**⚠ 数据红线**：仓库内全部为虚构演示数据。接入真实数据时复制 `docs/data/spine.local.example.js` 为 `spine.local.js`（已被 `.gitignore` 排除）填写，**真实客户数据与真实产品规则永远不要 commit**——Git 历史无法真正删除。对话数据须先脱敏（姓名/手机号/证件号/卡号），回放剧场的导入口内置了脱敏检测拦截。
+**⚠ 数据红线**：仓库内全部为虚构演示数据。接入真实数据时复制 `docs/data/spine.local.example.js` 为 `spine.local.js`（已被 `.gitignore` 排除）填写，**真实客户数据与真实产品规则永远不要 commit**——Git 历史无法真正删除。对话数据须先脱敏（姓名/手机号/证件号/卡号）。回放剧场的导入口内置脱敏检测，可拦截手机号、身份证号（一代/二代）、银行卡号（前缀＋Luhn 校验）和邮箱，含 `138 1234 5678`、`6222 0212 3456 7894` 这类分组写法。**该检测不识别姓名**（中文姓名无可靠形态特征，正则化会大量误报），姓名须自行脱敏；且它是客户端校验，只防误粘贴，**不构成安全边界**。
 
 ## 一、模型分工
 

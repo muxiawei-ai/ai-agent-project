@@ -1,0 +1,60 @@
+name: CI
+
+# 判分口径与脱敏检测都是靠断言守住的，手动跑等于没守。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 回放剧场的脱敏检测是页内 JS，单测通过 node 执行页面里的真实实现
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 工作簿判分口径回归检查
+        run: python3 tools/validate_uat_workbook.py
+
+      - name: 单元测试（容量准备器 / 脱敏检测）
+        run: python3 -m unittest discover -s tools -p 'test_*.py' -t tools -v
+
+      - name: 容量准备器在规模边界上的产物仍须通过判分口径检查
+        run: |
+          set -euo pipefail
+          for rows in 10 4999; do
+            python3 tools/prepare_uat_workbook.py \
+              02-templates/AI客服-UAT-执行模板.xlsx \
+              "/tmp/prepared-${rows}.xlsx" \
+              --case-rows "${rows}" --kb-rows 150
+            python3 tools/validate_uat_workbook.py "/tmp/prepared-${rows}.xlsx"
+          done
+
+      - name: 越界规模必须被拒绝
+        run: |
+          set -euo pipefail
+          for rows in 9 5000; do
+            if python3 tools/prepare_uat_workbook.py \
+                 02-templates/AI客服-UAT-执行模板.xlsx /tmp/reject.xlsx \
+                 --case-rows "${rows}" --kb-rows 150 2>/dev/null; then
+              echo "越界规模 ${rows} 未被拒绝"; exit 1
+            fi
+          done
+
+      - name: 仓库内不得出现明文 PII 形态的字符串
+        run: |
+          set -euo pipefail
+          if git grep -nIE '1[3-9][0-9]{9}|[0-9]{17}[0-9Xx]' -- \
+               ':!tools/test_pii_scan.py' ':!.github/workflows'; then
+            echo "发现疑似未脱敏的手机号/身份证号"; exit 1
+          fi
+          echo "未发现明文 PII 形态字符串"
