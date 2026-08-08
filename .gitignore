@@ -4,3 +4,5 @@ docs/data/spine.local.js
 # 常规
 .DS_Store
 node_modules/
+__pycache__/
+*.pyc
