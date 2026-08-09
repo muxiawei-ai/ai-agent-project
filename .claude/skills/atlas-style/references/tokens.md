@@ -15,12 +15,12 @@
   --panel: #e9eef0;        /* 侧栏冷灰蓝 */
   --ink: #24272e;          /* 主墨色 */
   --ink-2: #565a63;        /* 次级墨 */
-  --muted: #8b8574;        /* 弱化（暖灰） */
+  --muted: #6d685b;        /* 弱化（暖灰） */
   --hairline: #d9d2bf;     /* 细线 */
   --blue: #38699f;         /* 主色（石板蓝） */
   --blue-wash: rgba(56,105,159,0.22);
   --accent: #b5502f;       /* 砖红 · 强调/警示 */
-  --ai: #e0a000;           /* 琥珀金 · 第二维度 */
+  --ai: #9c8200;           /* 琥珀金 · 第二维度 */
   --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
 
@@ -151,8 +151,14 @@ tbody td:first-child { font-family: var(--serif); font-size: 13px; color: var(--
 
 ## 9. 无障碍检查清单
 
-- 三色组合 `#38699f / #b5502f / #e0a000` 在 `#fbf8ef` 纸面上已通过
-  dataviz validate_palette（最差色对 CVD ΔE 20.1，均 ≥3:1 对比）——换色必须重跑
+- 三色 `#38699f / #b5502f / #9c8200` 对三种底色（`#fbf8ef` / `#f3efe2` / `#e9eef0`）
+  均 ≥3:1；三种色觉类型下两两可辨，最差色对为绿色盲下的砖红/琥珀金 ΔE76 = 28.7。
+  **换色必须重跑 `python3 tools/test_atlas_palette.py`**，它会重算这些数并在不达标时失败。
+- `--muted` `#6d685b` 对纸面 5.23:1，可承载 10–11px 轴标等正文级小字（WCAG AA 需 4.5:1）。
+  眉标用 `--ink-2`（6.51:1），不用 `--muted`。
+- 已知未达标项（刻意保留）：`--hairline` `#d9d2bf` 对纸面仅 1.42:1。它只用于装饰性
+  分隔线与表格线，不承载信息；但 `.seg button` 默认态用它作边框时，按钮边界对低视力
+  用户不可辨——该状态靠文字（`--ink-2`，6.51:1）识别，选中态改用 1.5px `--ink` 实线。
 - 交互 SVG：容器 `role="group"`，可点元素 `role="button"` + `tabindex="0"` +
   完整中文 `aria-label`；重渲染后 `.focus()` 归还焦点；focus 与 hover 同样触发提示框
 - 9–10px 等宽小字只做装饰性标注，关键数值不允许只以小字出现（表格/提示框兜底）
