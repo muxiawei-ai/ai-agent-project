@@ -29,6 +29,8 @@ A guarantee is only as strong as the thing enforcing it. This project has both m
 | Scoring is exact-match, never semantic | **Workbook formula** | `EXACT()`/`FIND()`/`SUMPRODUCT(--EXACT())`; asserted by `tools/validate_uat_workbook.py` in CI |
 | Scoring covers every executed row | **Workbook formula** | Row-count reconciliation on `07_Dashboard`; reporting is barred when it disagrees |
 | Regression suite actually runs | **CI** | `.github/workflows/ci.yml` on every push and PR |
+| Local real-data files are checked for PII | **Browser guard, automatic** | Every page that loads `spine.local.js` also loads `pii-guard.js`, which scans every string field on load and shows a banner naming the offending field path; a test enforces the pairing |
+| The import path is never silently unguarded | **Fail-closed** | If `pii-guard.js` is missing, the replay theater refuses the import rather than accepting unscanned text |
 | Generation and review use different models/sessions | **Operator discipline** | Nothing detects a violation — `03b_Review_Results` holds no formulas and there is no reviewer-model field to compare against |
 | Blind-test cases are not derived from the working set | **Operator discipline + reviewing model's judgment** | Not mechanically checkable |
 | Names are removed from imported conversations | **Operator discipline** | The import guard does not detect names |
@@ -43,7 +45,7 @@ A set of self-contained HTML tools (`docs/index.html`) for customer-journey mapp
 
 ### Data safety
 
-Everything in this repository is **synthetic**. Real data is wired in through a gitignored local file (`docs/data/spine.local.js`), and the conversation-replay import path runs a best-effort PII check that blocks mainland-China mobile numbers, ID numbers, payment-card numbers (prefix + Luhn), and email addresses — including the space- and dash-separated forms people actually paste off a screen.
+Everything in this repository is **synthetic**. Real data is wired in through a gitignored local file (`docs/data/spine.local.js`), and two paths are checked automatically: the conversation-replay import box, and the local data file itself — every page that loads it also loads the guard, which walks every string field and raises a banner naming the exact path (`$JOURNEY_SPINE.sessions[1].turns[1].text`) when it finds something. The check covers mainland-China mobile numbers, 15- and 18-digit ID numbers, payment-card numbers (issuer prefix + Luhn), and email addresses, including the space- and dash-separated forms people actually paste off a screen. There is one implementation, in `docs/data/pii-guard.js`; a test fails if a page inlines a second copy.
 
 Two limits are stated deliberately rather than papered over: the check **does not detect personal names** (Chinese names have no reliable surface form; a regex for them would false-positive constantly and train users to ignore the warning), so names must be redacted by hand. And it is client-side, which makes it a guard against accidental pastes, **not a security boundary**. Real customer data and proprietary business rules must never be committed — Git history cannot truly be erased.
 
