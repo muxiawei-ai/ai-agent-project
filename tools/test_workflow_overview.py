@@ -45,16 +45,16 @@ class WorkflowOverviewTest(unittest.TestCase):
     def test_portal_links_to_the_overview(self) -> None:
         portal = PORTAL.read_text(encoding="utf-8")
         self.assertIn('href="UAT-workflow-overview.html"', portal)
-        self.assertIn("AI 客服 UAT 一页工作流", portal)
+        self.assertIn("AI 客服 UAT：从问题篮到上线灯塔", portal)
 
     def test_overview_keeps_the_executable_demo_facts_visible(self) -> None:
         page = PAGE.read_text(encoding="utf-8")
         for fact in (
-            "候选输入",
-            "审批隔离",
-            "冻结执行",
-            "业务失败",
-            "BLOCKED",
+            "张问题卡出发",
+            "张留在门外",
+            "张真的去问客服",
+            "个问题被抓住",
+            "灯塔亮红灯",
             "python3 tools/uat_demo.py",
         ):
             self.assertIn(fact, page)
