@@ -8,3 +8,6 @@ docs/data/spine.local*.js
 node_modules/
 __pycache__/
 *.pyc
+
+# 本地演示命令输出（可随时重新生成）
+demo-output/

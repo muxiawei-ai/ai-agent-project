@@ -4,6 +4,64 @@
 
 Most AI agent projects stop at the demo. This toolkit covers the gap between a working demo and production-grade QA for regulated customer journeys, where a wrong answer is a compliance incident rather than a bad review.
 
+### Quick start: run the governed demo
+
+```bash
+python3 tools/uat_demo.py
+```
+
+This command runs one synthetic governed workflow from candidate cases through
+business/compliance review, approved-case projection, mock-agent execution,
+deterministic scoring, and release reporting. It writes:
+
+- `demo-output/business_review.csv` — the compact human decision view;
+- `demo-output/frozen_projected.csv` — only fully approved executable cases;
+- `demo-output/freeze_rejections.csv` — candidates stopped by the approval gate;
+- `demo-output/run_results.csv` — verbatim runner results with run/environment IDs;
+- `demo-output/scoring.csv` — row-level decisions and failure types;
+- `demo-output/dashboard.csv` — WORKING/BLIND numerators and denominators;
+- `demo-output/report.md` — release gates and failure summary;
+- `demo-output/run_manifest.json` — input hashes, policy version, and result.
+
+The demo intentionally finishes with `release_status=BLOCKED`: its synthetic
+mock agent produces wrong-route, false-fallback, forced-answer, and unknown-output
+failures, while an unapproved candidate is stopped before execution. Separate
+scoring fixtures retain missing-case and KB-version-mismatch negative controls.
+The official governed production result still comes from the Excel workbook;
+this command is the portable onboarding and regression path.
+
+To turn model-generated candidates into a smaller business review view and then
+mechanically project approved cases:
+
+```bash
+python3 tools/uat_cases.py review-template
+# Complete demo-output/business_review.csv, then:
+python3 tools/uat_cases.py freeze --reviews demo-output/business_review.csv
+```
+
+For a non-interactive synthetic example, use the pre-reviewed fixture:
+
+```bash
+python3 tools/uat_cases.py freeze
+```
+
+The freeze command never trusts a reviewer-supplied answer. QA answers are read
+from the pinned KB row; fallback and handoff text come from the project config.
+Pending or rejected approvals are written to `freeze_rejections.csv` instead of
+the frozen execution set.
+
+To exercise the runner contract independently after freezing:
+
+```bash
+python3 tools/uat_run.py mock
+```
+
+The mock adapter is intentionally deterministic and local. A production adapter
+must preserve the same `run_results.csv` contract and record returned text
+verbatim; its endpoint, authentication, request payload, response path, session
+isolation, timeout, and rate-limit rules are deployment-specific inputs. The
+full boundary is documented in `03-rules/Runner接口合约.md`.
+
 ### What it does
 
 | Stage | Mechanism |
@@ -41,7 +99,7 @@ The last three are real gaps, not omissions in the write-up. Mechanizing the ind
 
 ### Also included
 
-A set of self-contained HTML tools (`docs/index.html`) for customer-journey mapping, conversation replay with QA annotations, a strategy-lever simulation sandbox, a red-team test bench, and a shadow-agent training drill.
+A set of self-contained HTML tools (`docs/index.html`) for customer-journey mapping, conversation replay with QA annotations, a strategy-lever simulation sandbox, a red-team test bench, a shadow-agent training drill, and a clickable one-page UAT workflow overview.
 
 ### Data safety
 
@@ -70,6 +128,7 @@ Apache-2.0. See [LICENSE](LICENSE).
 | 客户旅程数字孪生沙盘 | 推演未来——四个策略杠杆的同批对照仿真 |
 | 红队客服测试台 | 压力测试——五类攻击面对抗用例与回归库 |
 | 影子客服训练营 | 实战训练——先作答再对照的影子练习 |
+| AI 客服 UAT 一页工作流 | 验收治理——六步闭环、人机分工、审批硬门与 Runner 接入边界 |
 
 基础设施：`.claude/skills/atlas-style/`（统一视觉规范技能）与 `docs/data/spine.js`（共享数据源）。
 
@@ -168,6 +227,15 @@ python3 tools/prepare_uat_workbook.py \
 
 把 `04_Frozen_Cases` 的 `Q` 送入 AI 客服，将实际输出原样写入 `05_Run_Results`。同时记录执行批次、环境和实际加载的知识库版本。执行 `kb_version` 与冻结版本不一致的行会被自动判为 `BLOCKED/VERSION_MISMATCH`。
 
+仓库已提供标准 Runner 输出合约和本地 Mock 适配器，可在冻结投影后单独验证：
+
+```bash
+python3 tools/uat_run.py mock
+```
+
+真实 AI 客服适配器必须输出同样的 `run_results.csv`；接口地址、鉴权、请求/返回 JSON 路径、会话隔离和限流策略不在仓库内猜测。
+详细的输入、输出、错误与会话规则见 `03-rules/Runner接口合约.md`。
+
 ### 9. 确定性判分
 
 工作簿 `06_Scoring` 和 `07_Dashboard` 自动计算：
@@ -197,7 +265,31 @@ JSONL 比直接生成 CSV 更适合包含逗号、引号和长文本的用户问
 
 ## 五、首次试跑
 
-先使用 `04-examples` 的完全虚构数据跑通 Prompt、导入、投影、执行和判分。打开工作簿 `99_Selfcheck`，确认自检“全部通过”（自检覆盖 PASS、WRONG_ROUTE、FALSE_FALLBACK、FORCED_ANSWER、UNKNOWN_OUTPUT、CASE_NOT_FOUND，以及明确的 `NOT_APPROVED` 和 `VERSION_MISMATCH` 负向控制），再替换为真实内网数据。此后任何人修改模板公式或结构，都必须先让自检回到全部通过。
+先运行一条命令，确认本地环境能够读取输入契约、执行确定性判分并生成报告：
+
+```bash
+python3 tools/uat_demo.py
+```
+
+结果写入 `demo-output/`。这条命令实际执行“候选 7 条 -> 审批门隔离 1 条 -> 冻结并执行 6 条 -> 判分与报告”。Mock 客服刻意产生错路由、误兜底、强答和未知输出，因此最终 `release_status=BLOCKED` 是预期结果；命令会用 `04-examples/demo-project.json` 中的期望计数逐项自检，口径漂移时直接失败。用例关联失败和知识库版本不一致另由判分器负向控制样本做回归。
+
+这一命令覆盖“候选 -> 业务/合规审核快照 -> 冻结投影 -> Runner 执行 -> 判分 -> 报告”的可执行闭环。Prompt 00-05 的模型生成与独立复核仍是上游输入；真实 AI 客服执行只需用生产适配器替换 Mock Runner，不改变下游合约。
+
+候选生成后，可以自动生成只保留业务判断所需字段的审核表：
+
+```bash
+python3 tools/uat_cases.py review-template
+```
+
+业务与合规填写 `demo-output/business_review.csv` 后，执行冻结投影：
+
+```bash
+python3 tools/uat_cases.py freeze --reviews demo-output/business_review.csv
+```
+
+命令只把业务为 `APPROVED`、且合规为 `APPROVED/NOT_REQUIRED` 的用例写入 `frozen_projected.csv`；其余用例进入 `freeze_rejections.csv`。QA 期望答案只能从指定 `kb_version` 的知识库原文投影，兜底和转人工话术只能来自项目配置，审核表不能直接写入正式答案。
+
+正式使用前还必须在 Microsoft Excel 中打开工作簿，确认 `99_Selfcheck` 显示“全部通过”（自检覆盖 PASS、WRONG_ROUTE、FALSE_FALLBACK、FORCED_ANSWER、UNKNOWN_OUTPUT、CASE_NOT_FOUND，以及明确的 `NOT_APPROVED` 和 `VERSION_MISMATCH` 负向控制），再替换为真实内网数据。此后任何人修改模板公式或结构，都必须先让自检回到全部通过。
 
 ## 六、上线硬门
 

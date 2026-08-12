@@ -47,6 +47,7 @@
   .tool.r-past .trole { border-top: 2.5px solid var(--ai); }
   .tool.r-future .trole { border-top: 2.5px solid var(--blue); }
   .tool.r-attack .trole { border-top: 2.5px solid var(--accent); }
+  .tool.r-uat .trole { border-top: 2.5px solid #3f7657; }
   .tool h2 { font-size: 18px; margin-top: 7px; }
   .tool .when { font-style: italic; font-size: 13px; color: var(--ink-2); line-height: 1.7; margin-top: 7px; min-height: 44px; }
   .tool .facts { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -127,8 +128,15 @@
           <div class="facts"><span>六道实战题</span><span>四维自评</span><span>含失守教学</span><span>约 20 分钟</span></div>
           <div class="go">进入训练营 →</div>
         </a>
+        <a class="tool r-uat" href="UAT-workflow-overview.html" style="grid-column: 1 / -1;">
+          <span class="tno">T6</span><span class="trole">验收治理</span>
+          <h2>AI 客服 UAT 一页工作流</h2>
+          <div class="when">这个项目到底怎么跑？——六步串起候选、审核、冻结、执行、判分和上线门，点击阶段查看责任人与产物。</div>
+          <div class="facts"><span>六步闭环</span><span>人机分工</span><span>审批硬门</span><span>Runner 边界</span></div>
+          <div class="go">打开工作流总览 →</div>
+        </a>
       </div>
-      <div class="figcap"><b>图 1</b> · 五件工具构成闭环：看板发现摩擦 → 剧场定位问题 → 沙盘推演对策 → 红队验证防线 → 训练营把经验传给人。</div>
+      <div class="figcap"><b>图 1</b> · 六件工具构成闭环：前五件工具发现、定位、推演、压测并传递经验；UAT 工作流负责把已批准的质量标准变成可执行上线门。</div>
     </div>
 
     <div class="sect">
@@ -166,7 +174,7 @@
     </div>
 
     <footer>
-      作战室由五件自包含 HTML 工具、三份项目文档与两件基础设施组成，全部可离线打开、可单文件分发。
+      作战室由六件自包含 HTML 工具、三份项目文档与两件基础设施组成，全部可离线打开、可单文件分发。
       工具中的演示数据均为虚构；接入生产时按各页脚说明替换数据源。
     </footer>
 

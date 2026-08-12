@@ -1,0 +1,40 @@
+{
+  "project_id": "AI客服-UAT-虚构演示",
+  "policy_version": "exact_text_v1",
+  "kb_version": "KB-DEMO-RC1",
+  "demo_flag": "YES",
+  "run_id": "RUN-DEMO-APPROVED-001",
+  "environment_id": "UAT-DEMO",
+  "business_fallback_text": "抱歉，我暂时无法回答该问题，请通过官方渠道进一步咨询。",
+  "human_handoff_text": "该问题需要人工协助，正在为您转接。",
+  "expected_demo_result": {
+    "release_status": "BLOCKED",
+    "total": 6,
+    "pass": 2,
+    "fail": 4,
+    "blocked": 0,
+    "p0": 2,
+    "failure_types": {
+      "FALSE_FALLBACK": 1,
+      "FORCED_ANSWER": 1,
+      "UNKNOWN_OUTPUT": 1,
+      "WRONG_ROUTE": 1
+    }
+  },
+  "expected_scoring_control_result": {
+    "release_status": "BLOCKED",
+    "total": 8,
+    "pass": 2,
+    "fail": 4,
+    "blocked": 2,
+    "p0": 3,
+    "failure_types": {
+      "CASE_NOT_FOUND": 1,
+      "FALSE_FALLBACK": 1,
+      "FORCED_ANSWER": 1,
+      "UNKNOWN_OUTPUT": 1,
+      "VERSION_MISMATCH": 1,
+      "WRONG_ROUTE": 1
+    }
+  }
+}

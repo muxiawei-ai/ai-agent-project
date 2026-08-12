@@ -25,8 +25,21 @@ jobs:
       - name: 工作簿判分口径回归检查
         run: python3 tools/validate_uat_workbook.py
 
-      - name: 单元测试（容量准备器 / 脱敏检测）
+      - name: 单元测试（判分 / 审批冻结 / 容量准备 / 脱敏检测）
         run: python3 -m unittest discover -s tools -p 'test_*.py' -t tools -v
+
+      - name: 一条命令跑通虚构 UAT 演示
+        run: python3 tools/uat_demo.py --output-dir /tmp/uat-demo
+
+      - name: 候选审核、冻结投影与 Runner 合约
+        run: |
+          python3 tools/uat_cases.py review-template --output /tmp/business-review.csv
+          python3 tools/uat_cases.py freeze \
+            --output /tmp/frozen-projected.csv \
+            --rejections /tmp/freeze-rejections.csv
+          python3 tools/uat_run.py mock \
+            --frozen /tmp/frozen-projected.csv \
+            --output /tmp/run-results.csv
 
       - name: 容量准备器在规模边界上的产物仍须通过判分口径检查
         run: |

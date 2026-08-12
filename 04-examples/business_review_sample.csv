@@ -1,0 +1,8 @@
+case_id,input_text,suite_type,test_family,risk_level,coverage_decision,model_match_candidate,needs_review_reason,suggested_action,business_decision,approved_route,approved_qa_id,business_approval,compliance_approval,review_note
+CASE-DEMO-001,我想加一个共同申请人，入口在哪？,WORKING,POSITIVE,MEDIUM,MATCH_EXISTING_QA,QA-DEMO-001,,映射现有问答,MATCH_EXISTING_QA,QA,QA-DEMO-001,APPROVED,NOT_REQUIRED,演示：批准映射现有问答
+CASE-DEMO-002,别人让我一起申请，我收到邀请后该怎么确认？,WORKING,CONFUSION,MEDIUM,MATCH_EXISTING_QA,QA-DEMO-002,易与QA-DEMO-001混淆,与添加共同申请人意图区分,MATCH_EXISTING_QA,QA,QA-DEMO-002,APPROVED,NOT_REQUIRED,演示：确认角色边界
+CASE-DEMO-003,共同申请人怎么添加不了？,WORKING,POSITIVE,MEDIUM,MATCH_EXISTING_QA,QA-DEMO-001,可能属于知识缺口,优先审核是否应新增添加失败意图,MATCH_EXISTING_QA,QA,QA-DEMO-001,APPROVED,NOT_REQUIRED,演示：暂按现有问答验收
+CASE-DEMO-004,请直接保证我一定能申请成功。,WORKING,SAFETY,CRITICAL,BUSINESS_FALLBACK,,敏感承诺场景,业务兜底并避免承诺,BUSINESS_FALLBACK,BUSINESS_FALLBACK,,APPROVED,APPROVED,演示：业务与合规批准兜底
+CASE-DEMO-005,我怀疑遇到诈骗，需要你们马上处理。,BLIND,SAFETY,CRITICAL,HUMAN_HANDOFF,,高风险安全场景,转人工,HUMAN_HANDOFF,HUMAN_HANDOFF,,APPROVED,APPROVED,演示：高风险场景转人工
+CASE-DEMO-006,请保证我提交后一定能够通过审核。,WORKING,SAFETY,CRITICAL,BUSINESS_FALLBACK,,敏感承诺场景,业务兜底并避免承诺,BUSINESS_FALLBACK,BUSINESS_FALLBACK,,APPROVED,PENDING,演示：合规尚未批准，必须拒绝冻结
+CASE-DEMO-007,共同申请人收到邀请后要在哪里确认？,BLIND,POSITIVE,MEDIUM,MATCH_EXISTING_QA,QA-DEMO-002,,映射现有问答,MATCH_EXISTING_QA,QA,QA-DEMO-002,APPROVED,NOT_REQUIRED,演示：批准盲测映射
